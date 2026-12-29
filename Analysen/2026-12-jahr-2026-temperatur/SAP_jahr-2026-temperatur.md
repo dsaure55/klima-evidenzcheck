@@ -3,11 +3,11 @@
 **Titel:** Wie ungewöhnlich war das Jahresmittel der Lufttemperatur 2026 in
 Deutschland – Rekord, Ausreißer oder im Rahmen des Messtrends?
 
-**Version:** 0.1
-**Status:** draft
+**Version:** 1.0
+**Status:** final, eingefroren am 29.12.2026
 **Datum:** 29.12.2026
-**Autor:in:** Claude (sap-autor-Subagent), Entwurf zur Prüfung
-**Freigabe/Einfrieren:** _________________________ Datum: __________
+**Autor:in:** Claude (sap-autor-Subagent), geprüft durch Daniel Saure
+**Freigabe/Einfrieren:** Daniel Saure, 29.12.2026 (im Chat, nach Zusendung des Volltexts v0.1 und der fünf Rückfragen mit Empfehlungen: „Alles gelesen und Zustimmung“). Rückfragen 1–5 damit wie empfohlen beantwortet (Abschnitt 12). Inhaltlich identisch mit v0.1. Zur Bedingung in Abschnitt 0: Eine Kenntnis des DWD-Jahreswerts 2026 wurde vor dem Einfrieren nicht gemeldet; ob die DWD-Jahresbilanz zu diesem Zeitpunkt bereits veröffentlicht war, prüft der analyst beim Datenabruf (Datum/Uhrzeit der Pressemitteilung gegen den Commit-Zeitstempel dieses Einfrierens) und dokumentiert es im run_log; liegt die Pressemitteilung vor dem Commit, gilt Abschnitt 0 (Status „Exploratorisch (retrospektiv)“, Methode unverändert).
 
 **Geplanter Ordner:** `Analysen/2026-12-jahr-2026-temperatur/`
 
@@ -15,6 +15,7 @@ Deutschland – Rekord, Ausreißer oder im Rahmen des Messtrends?
 - v0.1 draft (29.12.2026): Erstentwurf. Methodik übernommen aus SAP
   `2026-09-sommer-2026-normal` v1.0 (Abschnitte 5.1 R1–R3, 5.3, 8.x). Kein
   Datenzugriff.
+- v1.0 final (29.12.2026): Eingefroren nach Freigabe durch Daniel Saure; Rückfragen 1–5 wie empfohlen. Ab jetzt Änderungen nur als gekennzeichnetes Amendment bzw. „Post-hoc“.
 
 ---
 
@@ -253,7 +254,9 @@ Nüchterne Wortwahl, keine Bewertung von Personen, Parteien oder Klimapolitik.
 - Format Schnellcheck: Substack ≤ 800 Wörter, 1 Grafik. Kernaussagen erst nach
   Validierung.
 
-## 12. Offene Rückfragen (vor dem Einfrieren)
+## 12. Rückfragen (beantwortet 29.12.2026)
+
+**Antwort Daniel Saure, 29.12.2026: „Alles gelesen und Zustimmung“.** Es gilt jeweils die Empfehlung: (1) Primärwert = DWD-Pressemitteilung (A), CDC-Datei (B) als S3; (2) Einfrieren am 29.12.2026; (3) Trendfenster 1971–2025 primär; (4) Überschriften-Regel wie formuliert; (5) keine OWID/Copernicus-Plausibilisierung, nur Fußnote.
 
 1. **Primärwert 2026:** (A) Pressemitteilung oder (B) CDC-Datei?
    *Empfehlung:* (A) primär, weil er der zuerst verfügbare offizielle Wert ist
