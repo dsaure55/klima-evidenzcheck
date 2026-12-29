@@ -9,11 +9,12 @@ bis Ende 2026.
 
 **Format:** Klima Kompass · Evidenzcheck, Unterformat „Prognose-Register“
 (prospektiv). Inhaltsstufe: Evidenzcheck (neue Inferenz).
-**Version:** 1.0-teil (Text v0.7, Teilfreigabe nach Rückfrage 7)
-**Status: teilweise final** – eingefroren sind V3 und die allgemeinen
-Abschnitte 0, 1, 2.0, 2.3, 3.3, 3.5 und 5–11. V1, V2 und V4 (Abschnitte 2.1,
-2.2, 2.4, 3.1, 3.2, 3.4) sind weiter **draft**.
-**Datum:** 23.10.2026
+**Version:** 1.3 (Text v0.7, ergänzt um die Dateiprüfung in 2.2 und 3.2)
+**Status: final** – eingefroren sind V3 und die allgemeinen
+Abschnitte 0, 1, 2.0, 2.3, 3.3, 3.5 und 5–11 (seit 23.10.2026) sowie V1,
+V2 und V4 (Abschnitte 2.1, 2.2, 2.4, 3.1, 3.2, 3.4, seit 29.12.2026) und
+die Abschnitte 2.5, 2.6, 4, 12 und 13 (seit 29.12.2026).
+**Datum:** 29.12.2026
 **Autor:in:** Claude (sap-autor-Subagent)
 **Teilfreigabe:** Freigegeben durch Daniel Saure am 23.10.2026 für V3 und die
 allgemeinen Abschnitte 0, 1, 2.0, 2.3, 3.3, 3.5 und 5–11 (Wortlaut v0.7).
@@ -22,15 +23,25 @@ gelesen, und was soll jetzt eingefroren werden?“ wählte Daniel Saure im Chat
 „Gelesen: V3 + Allgemeines“. Die Teilfreigabe gilt nur für die genannten
 Abschnitte (Rückfrage 7). Die eingefrorenen Abschnitte dürfen nur noch per
 gekennzeichnetem Amendment geändert werden.
-**Freigabe/Einfrieren V1, V2, V4:** ausstehend. Das Einfrieren erfolgt ausschließlich
-durch Daniel Saure, nachdem er den vollständigen aktuellen Text gelesen und
-ausdrücklich bestätigt hat (CLAUDE.md, Verifikationspflicht). V3 darf getrennt
-eingefroren werden (Rückfrage 7, beantwortet 22.10.2026). Offene
-Vorbedingung vor dem Einfrieren von V2: Dateiprüfung nach Rückfrage 3
-(siehe 3.2). Mit derselben Prüfung wird festgestellt, ob eine monatliche
-CDC-Reihe des Gebietsmittels Heiße Tage existiert; danach wird beim
-Einfrieren von V2 festgehalten, welche Variante von Rückfrage 22 gilt
-(maßgeblicher Zeitpunkt für V2 in der Regel zur primären Fassung, siehe 0.1).
+**Teilfreigabe V1 und V4:** Freigegeben durch Daniel Saure am 29.12.2026 für
+die Abschnitte 2.1, 2.4, 3.1 und 3.4 (Wortlaut v0.7). Grundlage: Auftrag im
+Chat „friere bitte ein“ und auf die Frage „Hast du V1, V2 und V4 vollständig
+gelesen?“ die Antwort „ja alles gelesen und ok“. Änderungen an diesen
+Abschnitten nur noch per gekennzeichnetem Amendment.
+**Teilfreigabe V2:** Freigegeben durch Daniel Saure am 29.12.2026 für die
+Abschnitte 2.2 und 3.2. Grundlage: Auftrag im Chat „friere bitte ein, v2 ok“,
+„ja alles gelesen und ok“ (wie oben) und „friere ein alles egelesen und ok“
+[sic]. Die Vorbedingung (Dateiprüfung nach Rückfrage 3 und 22) wurde am
+29.12.2026 im Auftrag von Daniel Saure durch Claude erledigt; das Ergebnis
+steht in 3.2. Es wurde nach der letzten Lesebestätigung eingetragen. Für V2
+gilt **Variante (b)** aus 0.1. Hinweise in 0, 0.1, 4, 9, 12 und 13, die
+Prüfung oder das Einfrieren stehe noch aus, sind damit überholt und bleiben im
+Wortlaut stehen.
+**Freigabe Abschnitte 2.5, 2.6, 4, 12 und 13:** Freigegeben durch Daniel Saure
+am 29.12.2026 (Wortlaut v0.7). Grundlage: Auf die Fragen im Chat „Gilt dein
+„alles gelesen“ auch für die Abschnitte 2.5, 2.6, 4, 12 und 13?“ und zu
+STATUS.md die Antwort „ja ja“. Damit ist der gesamte SAP eingefroren.
+Änderungen nur noch per gekennzeichnetem Amendment.
 
 **Geplanter Ordner:** `Analysen/2026-10-prognose-register-2027/`
 **Vorlage:** `SAP-Vorlage/SAP-Template.md`. Die Struktur wurde übernommen, die
@@ -110,6 +121,21 @@ Ergänzungen, wie im Prognose-Check.
   nachzuziehen: Rückfrage 15 nennt noch die am 23.10.2026 gestrichene Regel
   „Eine Analyse zur Zeit“; Abschnitt 11, Feld „Neuregistrierung“, ohne
   Querverweis auf die Nummernregel in 0.1 (kein Widerspruch).
+- **v1.1-teil (29.12.2026):** Zweite Teilfreigabe durch Daniel Saure
+  (Wortlaut siehe Kopf). Eingefroren: V1 und V4 (Abschnitte 2.1, 2.4, 3.1,
+  3.4) im Wortlaut v0.7. Nur Kopf und Versionshistorie geändert. V2
+  (Abschnitte 2.2, 3.2) bleibt draft, weil die Dateiprüfung aus Rückfrage 3
+  und 22 noch aussteht. Die unter v1.0-teil genannten Textreste sind nicht
+  nachgezogen. Keine Daten gesichtet, kein Code ausgeführt.
+- **v1.2 (29.12.2026):** Teilfreigabe V2 durch Daniel Saure (Wortlaut siehe
+  Kopf). Eingefroren: Abschnitte 2.2 und 3.2. Geändert gegenüber v1.1-teil:
+  Kopf, Versionshistorie, Ergebnis der Dateiprüfung in 3.2 und der Verweis
+  darauf in 2.2. Methode, Fenster und Bewertungsregel unverändert. Gesehen
+  wurden nur Verzeichnislisten, Kopfzeilen und das erste Jahr der Reihe, keine
+  Messwerte. Kein Analysecode geschrieben oder ausgeführt.
+- **v1.3 final (29.12.2026):** Abschnitte 2.5, 2.6, 4, 12 und 13 durch Daniel
+  Saure freigegeben (Wortlaut siehe Kopf), im Wortlaut v0.7. Nur Kopf und
+  Versionshistorie geändert. Der SAP ist damit vollständig eingefroren.
 
 ---
 
@@ -515,8 +541,8 @@ Winter 2026/27).
   Begründung: konsistent mit V1 (gleiche Raumbezugsgröße Deutschland),
   amtlich, lange homogene Reihe, keine Auswahl einzelner Stationen nötig.
   Entscheidung für das Gebietsmittel: Rückfrage 3, beantwortet.
-  **Offene Vorbedingung:** Ob die Datei existiert und ab welchem Jahr sie
-  beginnt, ist noch nicht geprüft (siehe 3.2 und Rückfrage 3).
+  **Vorbedingung erledigt (29.12.2026):** Die Datei existiert und beginnt
+  1951 (siehe 3.2 und Rückfrage 3).
 - **Primäres Modell:** OLS-Regression auf der **Quadratwurzel** der jährlichen
   Werte: √Y = c₀ + c₁·Jahr + ε, Trendfenster **1971–2026** (gleiches Fenster
   wie V1; Rückfrage 4, beantwortet). 95-%-Prognoseintervall auf der
@@ -703,18 +729,22 @@ saisonale Wettervorhersagen.
 - **Primärquelle:** DWD Climate Data Center, `regional_averages_DE`, Kenntag
   „Heiße Tage“ (Tmax ≥ 30 °C), jährliche Gebietsmittel, Spalte Deutschland
   (Rückfrage 3, beantwortet: Gebietsmittel).
-- **Offene Vorbedingung vor dem Einfrieren von V2 (nicht erledigt):** Daniel
+- **Vorbedingung vor dem Einfrieren von V2 (erledigt am 29.12.2026):** Daniel
   Saure prüft, ob die Datei existiert und ab welchem Jahr sie beginnt. Geprüft
   werden ausschließlich Dateiname und Kopfzeile, keine Werte. Das Ergebnis
   (Pfad, Dateiname, erstes Jahr, Prüfdatum) wird vor dem Einfrieren in diesen
   Abschnitt eingetragen:
-  - Pfad/Dateiname: [offen]
-  - Erstes Jahr der Reihe: [offen]
-  - Geprüft am / durch: [offen]
+  - Pfad/Dateiname: `regional_averages_DE/annual/hot_days/
+    regional_averages_txbs_year.txt` (Dateikopf „erstellt am: 20261102“,
+    Spalte „Deutschland“ vorhanden)
+  - Erstes Jahr der Reihe: 1951 (Fenster ab 1971 und S2-c ab 1961 möglich)
+  - Geprüft am / durch: 29.12.2026, Claude im Auftrag von Daniel Saure
   - Rückfrage 22, mit derselben Prüfung (nur Dateiname und Kopfzeile):
     monatliche CDC-Reihe des Gebietsmittels Heiße Tage vorhanden (Pfad und
     Dateiname, oder „nicht vorhanden“) und damit geltende Variante (a oder b,
-    siehe 0.1): [offen]
+    siehe 0.1): **nicht vorhanden** (unter `regional_averages_DE/monthly/`
+    liegen nur `air_temperature_mean`, `precipitation` und
+    `sunshine_duration`). Es gilt **Variante (b)**.
   Fehlt die Datei oder beginnt sie nach 1971, wird V2 vor dem Einfrieren auf
   eine Stationsliste umgestellt bzw. das Fenster angepasst. Das ist dann eine
   neue Rückfrage und eine neue SAP-Version, keine Entscheidung des
