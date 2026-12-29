@@ -2,7 +2,7 @@
 
 **SAP:** `SAP_jahr-2026-temperatur.md` v1.0 final (Commit b254bc2, eingefroren
 2026-12-29T06:45:01Z)
-**Skript:** `jahr-2026-temperatur.R` · **Lauf:** 2026-12-29T07:05:27Z (letzter Lauf), R 4.3.3, fehlerfrei
+**Skript:** `jahr-2026-temperatur.R` · **Lauf:** 2026-12-29T07:09:14Z (letzter Lauf), R 4.3.3, fehlerfrei
 **Modus:** VORBEREITUNG. Der Primärwert 2026 (DWD-Pressemitteilung) ist noch nicht
 veröffentlicht. Dieser Bericht enthält **keine Ergebnisse zu 2026** und keine
 Kernaussagen. Er ist noch nicht validiert.
@@ -54,7 +54,7 @@ Der Wert für 2025 (10,03 °C) ist vorläufig (SAP 8.4).
 | E3 OLS (primär) | 1971–2025 | 55 | 0,40 | 10,2 (10,181) | 8,9 – 11,5 (8,869 – 11,493) |
 | S1 OLS (Robustheitsgrenze) | 1881–2025 | 145 | 0,13 | 9,4 (9,400) | 8,0 – 10,8 (8,019 – 10,781) |
 | S1 OLS | 1991–2025 | 35 | 0,48 | 10,3 (10,308) | 9,0 – 11,6 (8,966 – 11,649) |
-| S4 auto.arima | 1971–2025 | 55 | – | 10,3 (10,269) | 8,9 – 11,6 (8,915 – 11,622) |
+| S4 ARIMA(0,1,1) mit Drift | 1971–2025 | 55 | 0,40 (Drift) | 10,2 (10,181) | 8,9 – 11,4 (8,922 – 11,441) |
 
 Für E3 gilt: Prognose-SD = 0,654 K (h₂₀₂₆ = 0,0747, df = 53).
 
@@ -70,9 +70,12 @@ Für E3 gilt: Prognose-SD = 0,654 K (h₂₀₂₆ = 0,0747, df = 53).
 | Steigung | 0,404 K/Dekade; OLS-SE 0,054; NW-SE 0,065 (p = 6,8·10⁻⁸) | dokumentiert |
 | E2 Q-Q Referenzen | `output/diagnostik_E2_qq_referenz.png`; SW R1 p = 0,36, R2 p = 0,16 | Plausibilität z-Maßstab |
 
-**S4:** `auto.arima` wählt **ARIMA(0,1,1) ohne Drift**. Das ist eine Abweichung
-vom SAP („ARIMA mit Drift“). Es gibt eine Rückfrage an den Menschen, siehe
-Abweichungsprotokoll P4. Ljung-Box der Residuen: p = 0,185.
+**S4:** `auto.arima` wählt ARIMA(0,1,1) ohne Drift. Daniel Saure hat am
+29.12.2026, vor Kenntnis des Werts 2026, entschieden, die Drift zu erzwingen
+(Post-hoc-Klarstellung gemäß SAP-Wortlaut, Abweichungsprotokoll P4). S4 ist damit
+ARIMA(0,1,1) mit Drift: ma1 = −1,00, also auf der Invertierbarkeitsgrenze, und
+Drift = 0,0404 K/Jahr. Ljung-Box der Residuen: p = 0,32. Nachrichtlich die
+auto.arima-Wahl ohne Drift: ŷ = 10,27 °C, PI 8,92 bis 11,62.
 
 ## 5. E1–E3, S2, S3, Überschriften-Regel
 
@@ -88,7 +91,7 @@ nur der Rang bzw. „Rekord“ oder „gleichauf“ im Titel.
 2. Im Skript den Block „KONFIGURATION PRIMAERWERT 2026“ ausfüllen: Wert,
    Genauigkeit, URL, Dateiname, Veröffentlichungszeit (UTC), Abrufzeit,
    DWD-Abweichungen ggü. 1961–1990 und 1991–2020 und DWD-Rang.
-3. Vorher die Rückfragen P1 (Rundung für den Rang) und P4 (ARIMA-Drift) klären.
+3. Die Rückfragen P1 und P4 sind entschieden (Daniel Saure, 29.12.2026, vor Kenntnis des Werts 2026).
 4. Skript erneut ausführen. Danach diesen Bericht durch die Vollfassung ersetzen
    und an den validator übergeben.
 

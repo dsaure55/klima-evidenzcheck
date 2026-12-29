@@ -6,4 +6,4 @@
 "S3","2026-Wert CDC: E2 R1",8.2,,,,,,"","nicht verfuegbar (CDC ohne 2026)"
 "S3","2026-Wert CDC: E2 R2",9.3,,,,,,"","nicht verfuegbar (CDC ohne 2026)"
 "S3","2026-Wert CDC: E3 OLS 1971-2025",10.2,8.9,11.5,,,,"ausstehend","nicht verfuegbar (CDC ohne 2026)"
-"S4","auto.arima 1971-2025: ARIMA(0,1,1)",10.3,8.9,11.6,,,,"ausstehend","ausstehend"
+"S4","ARIMA 1971-2025 (Ordnung auto.arima, mit Drift): ARIMA(0,1,1) with drift",10.2,8.9,11.4,,,,"ausstehend","ausstehend"

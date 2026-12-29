@@ -39,27 +39,29 @@
 # ---------------------------------------------------------------------------
 # Abweichung vom SAP - Rueckfrage an Mensch / Implementierungsdetails
 # (ausfuehrlich in Abweichungsprotokoll_jahr-2026-temperatur.md)
-#   P1 (Rueckfrage): SAP 2/E1 - "Vergleich in der Genauigkeit der Quelle".
-#      Umgesetzt: Liegt T_2026 nur auf 0,1 K vor, werden fuer Rang (E1, E2,
-#      S2) ALLE Vergleichsjahre ebenfalls auf 0,1 K gerundet (nicht nur der
-#      Vorjahres-Hoechstwert fuer Delta). Bindungen -> "min". Bitte bestaetigen.
+#   P1 (Post-hoc, entschieden durch Daniel Saure, 29.12.2026, vor Kenntnis
+#      des Werts 2026): SAP 2/E1 - "Vergleich in der Genauigkeit der Quelle".
+#      Liegt T_2026 nur auf 0,1 K vor, werden fuer Rang (E1, E2, S2) ALLE
+#      Vergleichsjahre ebenfalls auf 0,1 K gerundet. Bindungen -> "min".
 #   P2 (Implementierungsdetail): SAP 5.2 Cook's Distance ohne Schwelle;
 #      Kennzeichnung bei D > 4/n (Konvention).
 #   P3 (Implementierungsdetail): SAP 5.3 Newey-West ohne Lag-Vorgabe;
 #      sandwich::NeweyWest mit Standardeinstellungen (automatische Bandbreite,
 #      prewhite = TRUE).
-#   P4 (Rueckfrage, nur falls eintretend): SAP 6/S4 "ARIMA mit Drift
-#      (forecast::auto.arima)". Umgesetzt mit auto.arima-Standard
-#      (allowdrift = TRUE). Waehlt auto.arima kein Modell mit Drift, wird das
-#      im Output gemeldet und NICHT erzwungen.
+#   P4 (Post-hoc-Klarstellung gemaess SAP-Wortlaut "ARIMA mit Drift",
+#      entschieden durch Daniel Saure, 29.12.2026, vor Kenntnis des Werts
+#      2026): auto.arima (Standard) bestimmt die Ordnung; enthaelt das gewaehlte
+#      Modell keine Drift, wird Arima(gleiche Ordnung, include.drift = TRUE)
+#      auf 1971-2025 gefittet und fuer das S4-PI verwendet. Die auto.arima-
+#      Wahl ohne Drift steht nur nachrichtlich im run_log.
 #   P5 (Implementierungsdetail): Integritaets-Check (b) - die DWD-Angaben zu
 #      den Abweichungen ggue. 1961-1990/1991-2020 werden aus der
 #      Pressemitteilung uebernommen (dort gerundet auf 0,1 K).
 #   P6 (Ablauf): Vorbereitungslauf erzeugt grafik1_vorbereitung.png ohne 2026.
 #   P7/P8 (nur Dokumentation): Shapiro-Wilk der Referenzjahre (E2) und
 #      Ljung-Box der ARIMA-Residuen (S4) zusaetzlich im run_log.
-#   STAND LAUF 29.12.2026: P4 IST EINGETRETEN (auto.arima waehlt
-#      ARIMA(0,1,1) ohne Drift) -> Rueckfrage an Mensch offen.
+#   STAND 29.12.2026: auto.arima waehlt ARIMA(0,1,1) ohne Drift -> S4 nutzt
+#      ARIMA(0,1,1) mit Drift (P4, entschieden).
 ###############################################################################
 
 suppressPackageStartupMessages({
@@ -542,15 +544,31 @@ S3_E2 <- lapply(1:2, function(i) kennzahlen_rahmen(T2026_CDC, NA, rahmen$von[i],
 S3_E3 <- bewertung(E3fit, T2026_CDC)
 
 # S4: ARIMA mit Drift (forecast::auto.arima) auf 1971-2025
+# P4 (Post-hoc-Klarstellung, entschieden Daniel Saure 29.12.2026, vor Kenntnis
+# des Werts 2026): Ordnung aus auto.arima; Drift wird erzwungen, falls fehlend.
 y_ts <- ts(d3$T, start = 1971, frequency = 1)
-fit_ar <- auto.arima(y_ts)   # Standard: allowdrift = TRUE (siehe P4)
+fit_auto <- auto.arima(y_ts)   # Standard: allowdrift = TRUE
+auto_name <- trimws(capture.output(print(fit_auto))[2])
+auto_drift <- "drift" %in% names(coef(fit_auto))
+fc_auto <- forecast(fit_auto, h = 1, level = 95)
+logl("S4 (nachrichtlich) auto.arima-Wahl 1971-2025: ", auto_name,
+     "; Drift: ", ifelse(auto_drift, "ja", "nein"), "; Prognose 2026 = ",
+     round(as.numeric(fc_auto$mean), 3), " degC; 95%-PI [",
+     round(as.numeric(fc_auto$lower), 3), "; ", round(as.numeric(fc_auto$upper), 3),
+     "] (nicht fuer S4-Bewertung verwendet, falls ohne Drift)")
+if (auto_drift) {
+  fit_ar <- fit_auto
+} else {
+  ord <- arimaorder(fit_auto)
+  fit_ar <- Arima(y_ts, order = ord[1:3], include.drift = TRUE)
+  logl("S4 P4: Drift erzwungen -> Arima(order = c(", paste(ord[1:3], collapse = ","),
+       "), include.drift = TRUE) auf 1971-2025")
+}
 fc_ar <- forecast(fit_ar, h = 1, level = 95)
-ar_name <- paste(capture.output(print(fit_ar))[2])
+ar_name <- capture.output(print(fit_ar))[2]
 hat_drift <- "drift" %in% names(coef(fit_ar))
-logl("S4 auto.arima 1971-2025: ", trimws(ar_name), "; Drift im Modell: ",
+logl("S4 Modell: ", trimws(ar_name), "; Drift im Modell: ",
      ifelse(hat_drift, "ja", "NEIN"))
-if (!hat_drift) logl("  P4 Abweichung vom SAP - Rueckfrage an Mensch: auto.arima hat ",
-                     "kein Modell mit Drift gewaehlt; nicht erzwungen.")
 logl("  Koeffizienten: ", paste(names(coef(fit_ar)), round(coef(fit_ar), 4),
                                 sep = " = ", collapse = "; "))
 S4 <- list(yhat = as.numeric(fc_ar$mean), lwr = as.numeric(fc_ar$lower),
@@ -637,7 +655,7 @@ tab2 <- rbind(
                       else c(einstufung_z(S3_E2[[1]]$z), einstufung_z(S3_E2[[2]]$z)),
              stringsAsFactors = FALSE),
   zeile_s("S3", "2026-Wert CDC: E3 OLS 1971-2025", E3fit$yhat, E3fit$lwr, E3fit$upr, S3_E3),
-  zeile_s("S4", paste0("auto.arima 1971-2025: ", trimws(ar_name)), S4$yhat, S4$lwr, S4$upr, S4_b)
+  zeile_s("S4", paste0("ARIMA 1971-2025 (Ordnung auto.arima, mit Drift): ", trimws(ar_name)), S4$yhat, S4$lwr, S4$upr, S4_b)
 )
 if (is.na(T2026_CDC)) tab2$Urteil[tab2$Nr == "S3"] <- "nicht verfuegbar (CDC ohne 2026)"
 write.csv(tab2, "output/tabelle2_sensitivitaet.csv", row.names = FALSE, na = "")
