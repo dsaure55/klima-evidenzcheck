@@ -1,0 +1,4 @@
+# Dateien unveraendert ablegen, damit SHA-256-Pruefsummen gueltig bleiben (SAP 3.5)
+rohdaten/** -text
+output/** -text
+*.py -text
