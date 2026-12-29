@@ -1,0 +1,5 @@
+"Estimand","T2026","Referenz_oder_yhat","PI_unten","PI_oben","Abweichung_K","z","Rang","Rang_von","Einstufung_oder_Urteil","Hinweis"
+"E1",,10.9,,,,,,146,"ausstehend","bisheriger Hoechstwert 2024"
+"E2 R1 1961-1990",,8.2,,,,,,31,"ausstehend",""
+"E2 R2 1991-2020",,9.3,,,,,,31,"ausstehend",""
+"E3 OLS 1971-2025",,10.2,8.9,11.5,,,,,"ausstehend | im PI: ausstehend | z: ausstehend","Prognose vor Kenntnis von T2026 berechnet"
