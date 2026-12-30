@@ -1,4 +1,4 @@
-=== jahr-2026-temperatur.R  Lauf: 2026-12-29T07:09:14Z ===
+=== jahr-2026-temperatur.R  Lauf: 2026-12-30T11:03:16Z ===
 R-Version: R version 4.3.3 (2024-02-29)
 Pakete: lmtest 0.9.40, sandwich 3.1.0, forecast 8.21.1, ggplot2 3.4.4
 SAP: SAP_jahr-2026-temperatur.md v1.0 final, Einfrier-Commit b254bc2, Commit-Zeit 2026-12-29T06:45:01Z
@@ -17,13 +17,19 @@ CDC-Datei enthaelt 2026: NEIN
 PM-Suche (UTC 2026-12-29T07:01:19Z): https://www.dwd.de/DE/presse/pressemitteilungen/pressemitteilungen_node.html
   gespeichert: rohdaten/dwd_presse_uebersicht_20261229.html
   Befund: Keine Pressemitteilung 'Deutschlandwetter im Jahr 2026' gelistet; neueste Meldung 09.12.2026 (Sommerbulletin Alpenklima), davor 30.11.2026 (Herbst/November 2026).
-Primaerwert T_2026 (PM): NICHT VERFUEGBAR -> Modus VORBEREITUNG.
-  Kein Ersatzwert, keine Aufsummierung von Monatswerten (Auftrag/SAP 0).
-Status Praeregistrierung: Praeregistriert (Methode) - Bedingung SAP 0 bisher erfuellt: Einfrieren 06:45:01 UTC am 29.12.2026; die DWD-Jahresbilanz 2026 war beim Abruf 2026-12-29T07:01:19Z (nach dem Einfrieren) noch nicht veroeffentlicht. Endgueltige Bestaetigung mit Veroeffentlichungszeit der PM im Volllauf.
+PM-Nachweis 30.12.2026: Uebersicht 2026-12-30T11:01:03Z (rohdaten/dwd_presse_uebersicht_20261230.html) listet '30.12.2026 - Deutschlandwetter im Jahr 2026'.
+CDC-Nachpruefung 2026-12-30T11:02:17Z: Datei unveraendert (SHA256 identisch, Last-Modified 03.12.2026), ohne 2026.
+Primaerwert T_2026 (PM): 10.4 degC, Genauigkeit 0.1 K
+  URL: https://www.dwd.de/DE/presse/pressemitteilungen/DE/2026/20261230_deutschlandwetter_jahr2026_news.html ; Rohdatei: rohdaten/dwd_pm_jahr2026_20261230.html
+  PM nennt nur Datum 30.12.2026 (keine Uhrzeit); eingetragen fruehestmoeglicher Zeitpunkt 30.12.2026 00:00 MEZ.
+  Veroeffentlicht (UTC, fruehestens): 2026-12-29T23:00:00Z ; Abruf (UTC): 2026-12-30T11:01:02Z
+Status Praeregistrierung: Praeregistriert (Methode): PM veroeffentlicht 2026-12-29T23:00:00Z, nach Einfrieren 2026-12-29T06:45:01Z.
 
 --- SAP 3: Integritaets-Checks ---
-(a) nicht anwendbar (PM-Wert fehlt)
-(b) ausstehend (PM mit DWD-Abweichungsangaben liegt nicht vor)
+(a) nicht anwendbar (CDC-Wert 2026 fehlt)
+(b) berechnet ggue. 1961-1990: 2.16 K (DWD: 2.2)
+(b) berechnet ggue. 1991-2020: 1.1 K (DWD: 1.1)
+(b) OK
 
 --- SAP 2 E2 / SAP 6 S2: Referenzperioden ---
 R1 1961-1990: n = 30, Mittel = 8.24 degC, SD = 0.67 K
@@ -33,19 +39,24 @@ R0 (S2) 1881-1910: n = 30, Mittel = 7.796 degC, SD = 0.482 K
 --- SAP 2 E1: Rang und Rekordabstand ---
 Bisheriger Hoechstwert 1881-2025: 10.89 degC (2024)
 Top 5 1881-2025: 2024 (10.89), 2023 (10.63), 2022 (10.52), 2018 (10.45), 2020 (10.43)
-E1 Rang 2026 (1881-2026, n = 146): ausstehend
-E1 Delta = T2026 - max(1881-2025): ausstehend K; Begriff: ausstehend
-(c) ausstehend (PM mit DWD-Rang liegt nicht vor)
+E1 Rang 2026 (1881-2026, n = 146): 5
+E1 Delta = T2026 - max(1881-2025): -0,50 K; Begriff: Rang 5
+(c) DWD nennt keinen exakten Rang, nur Obergrenze 10 -> Teilpruefung (P9): Rang Datei = 5
+(c) Teilpruefung OK; exakter Abgleich nicht moeglich (Rueckfrage P9)
+P10 nachrichtlich: Rang E1 bei kaufmaennischer Rundung (primaer) = 5; bei round(x/0.1)*0.1 (Code-Stand vor 30.12.) = 4; ohne Rundung der Vergleichsjahre = 6
+P10 nachrichtlich: Rang E2 R1 unter 31: kaufmaennisch = 1; round(x/0.1)*0.1 = 1; ungerundet = 1
+P10 nachrichtlich: Rang E2 R2 unter 31: kaufmaennisch = 2; round(x/0.1)*0.1 = 1; ungerundet = 3
+P10 Vergleichsjahre innerhalb +-0,1 K von T2026: 2014 (10.33), 2018 (10.45), 2020 (10.43)
 
 --- SAP 2 E2: R1 1961-1990, R2 1991-2020 ---
-R1: Abweichung = ausstehend K, z = ausstehend, Rang unter 31 = ausstehend, Einstufung: ausstehend
-R2: Abweichung = ausstehend K, z = ausstehend, Rang unter 31 = ausstehend, Einstufung: ausstehend
+R1: Abweichung = 2,16 K, z = 3,22, Rang unter 31 = 1, Einstufung: extrem aussergewoehnlich (warm)
+R2: Abweichung = 1,10 K, z = 1,50, Rang unter 31 = 2, Einstufung: ungewoehnlich warm
 
 --- SAP 2 E3: OLS 1971-2025, 95%-Prognoseintervall 2026 ---
 n = 55, df = 53
 Steigung = 0.404 K/Dekade, p = 6.03e-10 (alpha = 0,05, zweiseitig)
 yhat_2026 = 10.181 degC; 95%-PI [8.869; 11.493]; h_2026 = 0.0747; Prognose-SD = 0.654 K
-E3: T2026 - yhat = ausstehend K, z = ausstehend, im PI: ausstehend, Urteil: ausstehend, Einstufung z: ausstehend
+E3: T2026 - yhat = 0,22 K, z = 0,33, im PI: ja, Urteil: im Rahmen des Messtrends, Einstufung z: im Normalbereich
 
 --- SAP 5.2: Diagnostik E3-Modell (OLS 1971-2025) ---
 Linearitaet: AIC linear = 109.38, AIC quadratisch = 108.96 (Differenz quad - lin = -0.42; nur berichtet, kein Modellwechsel)
@@ -59,7 +70,7 @@ Cook's Distance: max = 0.108 (2010); Jahre mit D > 4/n = 0.073: 1996, 2010 (nur 
 Autokorrelation nicht signifikant -> NW-SE nicht vorgeschrieben; zur Vollstaendigkeit dokumentiert:
   Steigung 0.404 K/Dekade; OLS-SE 0.0536 K/Dekade; NW-SE 0.0645 K/Dekade; NW-p = 6.78e-08
 Nicht-Normalitaet: z-Einstufungen nur grobe Orientierung; empirischer Rang von 2026 unter den Residuen 1971-2025 wird ergaenzt.
-Empirischer Rang Residuum 2026 unter 56: ausstehend
+Empirischer Rang Residuum 2026 unter 56: 24
 E2 Referenz R1 Q-Q-Plot erstellt (ergaenzend Shapiro-Wilk W = 0.963, p = 0.363)
 E2 Referenz R2 Q-Q-Plot erstellt (ergaenzend Shapiro-Wilk W = 0.949, p = 0.161)
 
@@ -67,7 +78,7 @@ E2 Referenz R2 Q-Q-Plot erstellt (ergaenzend Shapiro-Wilk W = 0.949, p = 0.161)
 S1a OLS 1881-2025 (n = 145, df = 143): Steigung 0.132 K/Dekade; yhat_2026 = 9.4; 95%-PI [8.019; 10.781]
 S1b OLS 1991-2025 (n = 35, df = 33): Steigung 0.483 K/Dekade; yhat_2026 = 10.308; 95%-PI [8.966; 11.649]
 Hinweis SAP 6: Trend 1881-2025 ist Robustheitsgrenze, keine gleichwertige Trenderwartung (unabhaengig vom Ergebnis).
-S2 R0 1881-1910: Mittel 7.796, SD 0.482; Abweichung ausstehend K, z = ausstehend, Rang unter 31 = ausstehend
+S2 R0 1881-1910: Mittel 7.796, SD 0.482; Abweichung 2,60 K, z = 5,40, Rang unter 31 = 1
 S3 (CDC-Wert 2026): nicht verfuegbar - CDC-Datei endet mit 2025 (Dateistand 03.12.2026). Wird nachgeholt, sobald enthalten.
 S4 (nachrichtlich) auto.arima-Wahl 1971-2025: ARIMA(0,1,1); Drift: nein; Prognose 2026 = 10.269 degC; 95%-PI [8.915; 11.622] (nicht fuer S4-Bewertung verwendet, falls ohne Drift)
 S4 P4: Drift erzwungen -> Arima(order = c(0,1,1), include.drift = TRUE) auf 1971-2025
@@ -77,10 +88,12 @@ S4 Prognose 2026 = 10.181 degC; 95%-PI [8.922; 11.441]
 S4 Ljung-Box Residuen (lag 10): p = 0.32
 
 --- SAP 2: Ueberschriften-Regel ---
-Titel: ausstehend (Primaerwert 2026 fehlt)
+Urteile E3/S1/S1/S4: E3: im Rahmen des Messtrends; S1_1881: im Rahmen des Messtrends; S1_1991: im Rahmen des Messtrends; S4: im Rahmen des Messtrends
+Trend-Urteil robust ueber S1 und S4: ja
+Titel nach Regel: 2026: Rang 5 seit 1881 - im Rahmen des Messtrends
 
-Modus: VORBEREITUNG
-Ausgaben: output/referenzwerte.csv, output/tabelle1_primaer.csv, output/tabelle2_sensitivitaet.csv, output/diagnostik_E3.csv, output/diagnostik_E3.png, output/diagnostik_E2_qq_referenz.png, output/grafik1_vorbereitung.png
+Modus: VOLLSTAENDIG
+Ausgaben: output/referenzwerte.csv, output/tabelle1_primaer.csv, output/tabelle2_sensitivitaet.csv, output/diagnostik_E3.csv, output/diagnostik_E3.png, output/diagnostik_E2_qq_referenz.png, output/grafik1.png
 sessionInfo:
   R version 4.3.3 (2024-02-29)
   Platform: x86_64-pc-linux-gnu (64-bit)

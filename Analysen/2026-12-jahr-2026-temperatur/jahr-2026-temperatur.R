@@ -22,19 +22,16 @@
 # Wert 2026 (SAP 3, Rueckfrage 1 beantwortet): Primaerwert (A) = vorlaeufiger
 #   Wert aus der DWD-Pressemitteilung "Deutschlandwetter im Jahr 2026";
 #   CDC-Datei-Wert (B) = Sensitivitaet S3.
-#   Stand 29.12.2026, 07:01 UTC: Pressemitteilung NOCH NICHT veroeffentlicht
-#   (DWD-Presseuebersicht, neueste Meldung 09.12.2026; Kopie in rohdaten/).
-#   CDC-Datei enthaelt 2026 noch nicht (letztes Jahr 2025).
-#   => Das Skript laeuft im VORBEREITUNGSMODUS: Trendmodelle, Referenzwerte,
-#      Diagnostik und Prognoseintervalle fuer 2026 werden berechnet; alle
-#      Kennzahlen, die T_2026 benoetigen (E1, E2, E3-Bewertung, S3,
-#      Ueberschriften-Regel), bleiben "ausstehend". Es wird KEIN Ersatzwert
-#      verwendet und es werden KEINE Monatswerte 2026 aufsummiert.
-#
-# Ausfuellen, sobald die Pressemitteilung vorliegt: Block "KONFIGURATION
-# PRIMAERWERT 2026" unten (Wert, Genauigkeit, URL, Veroeffentlichungszeit,
-# DWD-Angaben fuer Integritaets-Check b/c). Pressemitteilung unveraendert
-# nach rohdaten/ speichern.
+#   Stand 29.12.2026, 07:01 UTC (nach Einfrieren): PM noch nicht
+#   veroeffentlicht (rohdaten/dwd_presse_uebersicht_20261229.html).
+#   PM "Deutschlandwetter im Jahr 2026" vom 30.12.2026 (nur Datum, keine
+#   Uhrzeit), abgerufen 2026-12-30T11:01:02Z, gespeichert als
+#   rohdaten/dwd_pm_jahr2026_20261230.html (SHA256 71d2db99dcbf8ae933f41f0776fb
+#   35292fdb0de5c38591fc588dd50cebb620c0); Uebersicht 30.12.2026 ebenfalls in
+#   rohdaten/. Primaerwert T_2026 = 10,4 degC (Genauigkeit 0,1 K).
+#   CDC-Datei am 2026-12-30T11:02:17Z erneut geprueft: unveraendert (gleicher
+#   SHA256, Stand 03.12.2026), enthaelt 2026 nicht -> S3 noch nicht verfuegbar.
+#   Modus VOLLSTAENDIG (der Vorbereitungsmodus greift nur bei T2026 = NA).
 #
 # ---------------------------------------------------------------------------
 # Abweichung vom SAP - Rueckfrage an Mensch / Implementierungsdetails
@@ -60,6 +57,14 @@
 #   P6 (Ablauf): Vorbereitungslauf erzeugt grafik1_vorbereitung.png ohne 2026.
 #   P7/P8 (nur Dokumentation): Shapiro-Wilk der Referenzjahre (E2) und
 #      Ljung-Box der ARIMA-Residuen (S4) zusaetzlich im run_log.
+#   P9 (Abweichung vom SAP - Rueckfrage an Mensch): Integritaets-Check (c)
+#      nicht exakt durchfuehrbar, PM nennt nur "zu den zehn waermsten Jahren";
+#      Teilpruefung Rang <= 10 mit Stopp-Regel.
+#   P10 (Abweichung vom SAP - Rueckfrage an Mensch, nach Kenntnis T_2026
+#      festgestellt): Rundungsregel fuer P1. Code-Stand bis 29.12. rundete per
+#      round(x/0.1)*0.1, was 10.45 (2018) gleitkommabedingt zu 10.4 machte.
+#      Korrigiert auf kaufmaennische Rundung (DIN 1333). Der Rang E1/E2 haengt
+#      davon ab; Alternativen nachrichtlich im run_log.
 #   STAND 29.12.2026: auto.arima waehlt ARIMA(0,1,1) ohne Drift -> S4 nutzt
 #      ARIMA(0,1,1) mit Drift (P4, entschieden).
 ###############################################################################
@@ -84,19 +89,26 @@ set.seed(20261229)  # nur der Ordnung halber; keine Zufallskomponente
 # KONFIGURATION PRIMAERWERT 2026 (SAP 3, Rueckfrage 1: Quelle A = DWD-PM)
 ###############################################################################
 PM <- list(
-  T2026          = NA_real_,  # vorlaeufiges Jahresmittel 2026 laut PM, degC
+  T2026          = 10.4,      # "voraussichtlich 10,4 Grad Celsius" (PM 30.12.2026)
   genauigkeit    = 0.1,       # Angabegenauigkeit der PM in K
-  url            = NA_character_,
-  datei_rohdaten = NA_character_,  # Dateiname der gespeicherten PM in rohdaten/
-  veroeffentlicht_utc = NA_character_,  # "YYYY-MM-DDTHH:MM:SSZ"
-  abruf_utc      = NA_character_,
-  dwd_abw_6190   = NA_real_,  # DWD-Angabe Abweichung ggue. 1961-1990 (K)
-  dwd_abw_9120   = NA_real_,  # DWD-Angabe Abweichung ggue. 1991-2020 (K)
-  dwd_rang       = NA_integer_ # DWD-Angabe Rang seit 1881 (1 = waermstes)
+  url            = "https://www.dwd.de/DE/presse/pressemitteilungen/DE/2026/20261230_deutschlandwetter_jahr2026_news.html",
+  datei_rohdaten = "rohdaten/dwd_pm_jahr2026_20261230.html",
+  # PM nennt nur das Datum ("Datum 30.12.2026", "Offenbach, 30. Dezember
+  # 2026"), keine Uhrzeit; HTTP Last-Modified ist dynamisch (= Abrufzeit).
+  # Eingetragen: fruehestmoeglicher Zeitpunkt = 30.12.2026 00:00 MEZ
+  # = 2026-12-29T23:00:00Z (konservative Untergrenze).
+  veroeffentlicht_utc = "2026-12-29T23:00:00Z",
+  abruf_utc      = "2026-12-30T11:01:02Z",
+  dwd_abw_6190   = 2.2,       # "um 2,2 Grad ueber ... 1961 bis 1990 (8,2 degC)"
+  dwd_abw_9120   = 1.1,       # "um 1,1 Grad ueber dem Mittel von 1991 bis 2020 (9,3 degC)"
+  dwd_rang       = NA_integer_, # PM nennt KEINEN exakten Rang (P9)
+  dwd_rang_max   = 10L        # "gehoert zu den zehn waermsten Jahren seit 1881" (P9)
 )
 SAP_FREEZE_UTC <- as.POSIXct("2026-12-29 06:45:01", tz = "UTC")
 
-# Nachweis der Nicht-Veroeffentlichung (Stand dieses Laufs)
+# Nachweis der Nicht-Veroeffentlichung am 29.12.2026 (nach dem Einfrieren);
+# Uebersicht vom 30.12.2026 11:01:03Z (rohdaten/dwd_presse_uebersicht_20261230.html)
+# listet "30.12.2026 - Deutschlandwetter im Jahr 2026".
 PM_SUCHE <- list(
   zeitpunkt_utc = "2026-12-29T07:01:19Z",
   quelle = "https://www.dwd.de/DE/presse/pressemitteilungen/pressemitteilungen_node.html",
@@ -128,6 +140,11 @@ stopp <- function(msg) {
 fmt <- function(x, d = 1) ifelse(is.na(x), "ausstehend",
                                  formatC(round(x, d), format = "f", digits = d,
                                          decimal.mark = ","))
+
+# Rundung auf Quellgenauigkeit, kaufmaennisch (halbe Einheit aufwaerts, DIN 1333),
+# gleitkommasicher (P10). round(x/prec)*prec ergab fuer 10.45 wegen
+# Gleitkommadarstellung (104.49999...) faelschlich 10.4.
+rund_prec <- function(x, prec) sign(x) * floor(abs(x) / prec + 0.5 + 1e-9) * prec
 
 # Rang absteigend (1 = waermstes), Bindungen "min" (SAP 2/E1)
 rang_desc <- function(werte, ziel_index) {
@@ -211,6 +228,11 @@ logl("--- SAP 0 / 3: Primaerwert 2026 (Pressemitteilung) ---")
 logl("PM-Suche (UTC ", PM_SUCHE$zeitpunkt_utc, "): ", PM_SUCHE$quelle)
 logl("  gespeichert: ", PM_SUCHE$datei)
 logl("  Befund: ", PM_SUCHE$befund)
+logl("PM-Nachweis 30.12.2026: Uebersicht 2026-12-30T11:01:03Z ",
+     "(rohdaten/dwd_presse_uebersicht_20261230.html) listet ",
+     "'30.12.2026 - Deutschlandwetter im Jahr 2026'.")
+logl("CDC-Nachpruefung 2026-12-30T11:02:17Z: Datei unveraendert (SHA256 identisch, ",
+     "Last-Modified 03.12.2026), ohne 2026.")
 T2026 <- PM$T2026
 MODUS <- if (is.na(T2026)) "VORBEREITUNG" else "VOLLSTAENDIG"
 if (MODUS == "VORBEREITUNG") {
@@ -224,7 +246,9 @@ if (MODUS == "VORBEREITUNG") {
 } else {
   logl("Primaerwert T_2026 (PM): ", T2026, " degC, Genauigkeit ", PM$genauigkeit, " K")
   logl("  URL: ", PM$url, " ; Rohdatei: ", PM$datei_rohdaten)
-  logl("  Veroeffentlicht (UTC): ", PM$veroeffentlicht_utc,
+  logl("  PM nennt nur Datum 30.12.2026 (keine Uhrzeit); eingetragen fruehestmoeglicher ",
+       "Zeitpunkt 30.12.2026 00:00 MEZ.")
+  logl("  Veroeffentlicht (UTC, fruehestens): ", PM$veroeffentlicht_utc,
        " ; Abruf (UTC): ", PM$abruf_utc)
   pm_zeit <- as.POSIXct(PM$veroeffentlicht_utc, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
   if (is.na(pm_zeit)) stopp("Veroeffentlichungszeit der PM nicht angegeben/parsebar.")
@@ -293,7 +317,7 @@ kennzahlen_rahmen <- function(t26, prec, von, bis) {
   if (is.na(t26)) return(list(abw = NA, z = NA, rang = NA))
   ref <- hist_dat$T[hist_dat$Jahr %in% von:bis]
   m <- mean(ref); s <- sd(ref)
-  ref_cmp <- if (!is.na(prec)) round(ref / prec) * prec else ref   # P1
+  ref_cmp <- if (!is.na(prec)) rund_prec(ref, prec) else ref   # P1, P10
   list(abw = t26 - m, z = (t26 - m) / s,
        rang = rang_desc(c(ref_cmp, t26), 31))
 }
@@ -311,8 +335,8 @@ logl("Top 5 1881-2025: ", paste0(top5$Jahr, " (", top5$T, ")", collapse = ", "))
 
 e1 <- function(t26, prec) {
   if (is.na(t26)) return(list(rang = NA, delta = NA, begriff = "ausstehend"))
-  hist_cmp <- if (!is.na(prec)) round(hist_dat$T / prec) * prec else hist_dat$T
-  max_cmp  <- if (!is.na(prec)) round(MAX_T / prec) * prec else MAX_T
+  hist_cmp <- if (!is.na(prec)) rund_prec(hist_dat$T, prec) else hist_dat$T
+  max_cmp  <- if (!is.na(prec)) rund_prec(MAX_T, prec) else MAX_T
   rang <- rang_desc(c(hist_cmp, t26), length(hist_cmp) + 1)
   delta <- t26 - max_cmp
   begriff <- if (rang == 1 && delta > 1e-9) "Rekord"
@@ -331,8 +355,37 @@ if (!is.na(E1$rang) && !is.na(PM$dwd_rang)) {
   logl("(c) Rang Datei = ", E1$rang, ", Rang DWD = ", PM$dwd_rang)
   if (E1$rang != PM$dwd_rang) stopp("Integritaets-Check (c): Rang weicht von DWD-Angabe ab.")
   logl("(c) OK")
+} else if (!is.na(E1$rang) && !is.null(PM$dwd_rang_max) && !is.na(PM$dwd_rang_max)) {
+  # P9 (Abweichung vom SAP - Rueckfrage an Mensch): PM nennt keinen exakten
+  # Rang, nur "zu den zehn waermsten Jahren". Exakter Abgleich nicht moeglich;
+  # Teilpruefung: Rang laut Datei <= DWD-Obergrenze, sonst Stopp.
+  logl("(c) DWD nennt keinen exakten Rang, nur Obergrenze ", PM$dwd_rang_max,
+       " -> Teilpruefung (P9): Rang Datei = ", E1$rang)
+  if (E1$rang > PM$dwd_rang_max) stopp("Integritaets-Check (c, Teilpruefung): Rang > DWD-Obergrenze.")
+  logl("(c) Teilpruefung OK; exakter Abgleich nicht moeglich (Rueckfrage P9)")
 } else {
   logl("(c) ausstehend (PM mit DWD-Rang liegt nicht vor)")
+}
+
+# P10 nachrichtlich (Rueckfrage an Mensch): Rang 2026 unter Rundungskonventionen.
+# Nicht Teil der Estimands; nur Transparenz, weil der Rang davon abhaengt.
+if (!is.na(T2026)) {
+  r_halbauf <- rang_desc(c(rund_prec(hist_dat$T, 0.1), T2026), nrow(hist_dat) + 1)
+  r_rbase   <- rang_desc(c(round(hist_dat$T / 0.1) * 0.1, T2026), nrow(hist_dat) + 1)
+  r_ungerund <- rang_desc(c(hist_dat$T, T2026), nrow(hist_dat) + 1)
+  logl("P10 nachrichtlich: Rang E1 bei kaufmaennischer Rundung (primaer) = ", r_halbauf,
+       "; bei round(x/0.1)*0.1 (Code-Stand vor 30.12.) = ", r_rbase,
+       "; ohne Rundung der Vergleichsjahre = ", r_ungerund)
+  for (i in 1:2) {
+    ref <- hist_dat$T[hist_dat$Jahr %in% rahmen$von[i]:rahmen$bis[i]]
+    logl("P10 nachrichtlich: Rang E2 ", rahmen$Rahmen[i], " unter 31: kaufmaennisch = ",
+         rang_desc(c(rund_prec(ref, 0.1), T2026), 31), "; round(x/0.1)*0.1 = ",
+         rang_desc(c(round(ref / 0.1) * 0.1, T2026), 31), "; ungerundet = ",
+         rang_desc(c(ref, T2026), 31))
+  }
+  nah <- hist_dat[abs(hist_dat$T - T2026) <= 0.1 + 1e-9, ]
+  logl("P10 Vergleichsjahre innerhalb +-0,1 K von T2026: ",
+       paste0(nah$Jahr, " (", nah$T, ")", collapse = ", "))
 }
 
 ###############################################################################
@@ -657,7 +710,10 @@ tab2 <- rbind(
   zeile_s("S3", "2026-Wert CDC: E3 OLS 1971-2025", E3fit$yhat, E3fit$lwr, E3fit$upr, S3_E3),
   zeile_s("S4", paste0("ARIMA 1971-2025 (Ordnung auto.arima, mit Drift): ", trimws(ar_name)), S4$yhat, S4$lwr, S4$upr, S4_b)
 )
-if (is.na(T2026_CDC)) tab2$Urteil[tab2$Nr == "S3"] <- "nicht verfuegbar (CDC ohne 2026)"
+if (is.na(T2026_CDC)) {
+  tab2$Urteil[tab2$Nr == "S3"] <- "nicht verfuegbar (CDC ohne 2026)"
+  tab2$im_PI[tab2$Nr == "S3"] <- ""
+}
 write.csv(tab2, "output/tabelle2_sensitivitaet.csv", row.names = FALSE, na = "")
 
 ###############################################################################
@@ -688,7 +744,7 @@ g <- ggplot() +
   labs(x = NULL, y = "Jahresmitteltemperatur Deutschland (\u00b0C)",
        title = "Jahresmittel der Lufttemperatur in Deutschland 1881-2026",
        subtitle = untertitel,
-       caption = "Quelle: Deutscher Wetterdienst (CDC, Gebietsmittel); 2026 vorlaeufig") +
+       caption = if (is.na(T2026)) "Quelle: Deutscher Wetterdienst (CDC, Gebietsmittel); 2026 vorlaeufig" else "Quelle: Deutscher Wetterdienst (CDC-Gebietsmittel 1881-2025; 2026 vorlaeufig, DWD-Pressemitteilung 30.12.2026)") +
   theme_minimal(base_size = 11)
 if (!is.na(T2026)) g <- g + geom_point(data = plot_dat[plot_dat$typ != "1881-2025", ],
                                        aes(x = Jahr, y = T), colour = "darkorange",
