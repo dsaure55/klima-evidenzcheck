@@ -1,8 +1,7 @@
-**ENTWURF – nicht veröffentlicht. Freigabe durch Daniel Saure erforderlich vor Publikation.**
+**FREIGEGEBEN durch Daniel Saure am 31.12.2026 (Chat: „Gelesen, freigeben, Link weglassen“ auf die Frage, ob er den vollständigen aktuellen Text, Fassung v2, gelesen hat; Stand nach Merge PR #4, Commit 52e8df3). Veröffentlichung auf Substack durch Daniel.**
 
-Klima Kompass · Evidenzcheck #?
+Klima Kompass · Evidenzcheck
 
-[Hinweise für Daniel, nicht mitveröffentlichen: Fassung v2 vom 31.12.2026 nach Gate (`../gate_validierung_artikel.md`): H-1, H-2 (Text), M-1 bis M-4, G-1 bis G-5, G-7 eingearbeitet. G-6: CC BY 4.0 beibehalten (DWD Open Data steht unter CC BY 4.0, wie im Kältewinter-Artikel). H-2: GitHub-Link funktioniert erst nach Merge in main! Grundlage: Analyse `Analysen/2026-12-jahr-2026-temperatur/`, Validierungsbericht „bestanden mit Auflagen“ plus Nachtrag 1 „bestanden“ (0 kritisch). Titel nach P12 (deine Entscheidung vom 31.12.). Pflichtangaben laut Validierung: Rang 5 oder 6, DWD nennt keinen exakten Rang, Wert vorläufig, Rang E2 1991–2020 „2 oder 3“. Grafik: `assets/grafik1_jahresmittel_1881_2026.png` (identisch mit `output/grafik1.png`). Offen: Nummer „#?“; V-3 (CDC-Nachtrag im Januar, ggf. Korrekturzeile).]
 
 # 2026: unter den sechs wärmsten Jahren seit 1881 – im Rahmen des Messtrends
 
@@ -54,9 +53,6 @@ Den Analyseplan haben wir am 29.12.2026 um 07:45 Uhr MEZ eingefroren, bevor der 
 
 [2] Deutscher Wetterdienst, Climate Data Center: Gebietsmittel Deutschland, Jahreswerte der Lufttemperatur 1881–2025, abgerufen 29.12.2026. Lizenz CC BY 4.0. https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/annual/air_temperature_mean/
 
-## Mehr erfahren
-
-- Klima Kompass · Evidenzcheck: Kälte wie 2010: Wie wahrscheinlich ist so ein Spätwinter heute? [Link ergänzen]
 
 ---
 Klima Kompass auch auf [Instagram](https://www.instagram.com/klima_kompass/) · [Facebook](https://www.facebook.com/profile.php?id=61595673411252) · [WhatsApp-Kanal](https://whatsapp.com/channel/0029Vb7dScK5kg74YY4ksf1j) · [Über / Impressum](https://klimaevidenzcheck.substack.com/about)
