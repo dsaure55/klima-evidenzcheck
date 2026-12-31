@@ -7,7 +7,7 @@
 **Stand:** 31.12.2026. Validiert: „bestanden mit Auflagen“
 (`Validierungsbericht_jahr-2026-temperatur.md`).
 - V-1, V-2 und V-4 (G-1, G-2, G-4, G-5) sind umgesetzt. Die Nachprüfung durch
-  den validator steht aus (Nachtrag zum Validierungsbericht).
+  den validator ist erfolgt (Nachtrag 1 zum Validierungsbericht, 31.12.2026: bestanden). N-1 (Rang E2 1991–2020 als „2 oder 3“) und N-2 (diese Zeile) am 31.12.2026 umgesetzt.
 - **V-3 ist offen:** S3 und Integritäts-Check (a) folgen als Nachtrag, sobald
   die CDC-Datei 2026 enthält.
 - P9, P10 und P12 hat Daniel Saure entschieden (Abweichungsprotokoll).
@@ -69,7 +69,7 @@ Einschränkungen:
 |---|---|---|---|
 | **E1** Rang 1881–2026 (n = 146) | bisheriger Höchstwert 10,9 °C (2024) | **Rang 5 oder 6** (gleichauf mit 2020 bei kaufmännischer Rundung)¹; Δ = **−0,5 K** | kein Rekord |
 | **E2 R1** 1961–1990 | Mittel 8,2 °C, SD 0,7 K | Abweichung **+2,2 K**, z = **3,2**, Rang **1/31** | extrem außergewöhnlich (warm) |
-| **E2 R2** 1991–2020 | Mittel 9,3 °C, SD 0,7 K | Abweichung **+1,1 K**, z = **1,5**, Rang **2/31** | ungewöhnlich warm |
+| **E2 R2** 1991–2020 | Mittel 9,3 °C, SD 0,7 K | Abweichung **+1,1 K**, z = **1,5**, Rang **2 oder 3 /31**³ | ungewöhnlich warm |
 | **E3** OLS-Trend 1971–2025 | ŷ₂₀₂₆ = **10,2 °C**, 95 %-PI **8,9 bis 11,5** | T − ŷ = **+0,2 K**, z = **0,3**, im PI: **ja** | **im Rahmen des Messtrends**; z im Normalbereich² |
 
 ¹ Primärrechnung nach SAP + P1 + P10 (Vergleichsjahre kaufmännisch auf 0,1 K):
@@ -80,6 +80,8 @@ Spalte „Rang“ der Primärwert 5, die Spanne steht im Hinweis.
 
 ² z-Einstufung nur als grobe Orientierung (SAP 5.3): Shapiro-Wilk lehnt die
 Normalität der Residuen ab (p = 0,004). Empirischer Residuenrang 24 von 56.
+
+³ Rang 2 oder 3 von 31 (N-1, 31.12.2026): Bei T₂₀₂₆ ∈ [10,35; 10,45) liegt nur 2018 (10,45) sicher darüber, 2020 (10,43) je nach unbekannter zweiter Nachkommastelle. Rang 1 ist ausgeschlossen; Primärrechnung mit kaufmännischer Rundung ergibt Rang 2.
 
 Ungerundete Werte (nur intern zur Prüfung; im veröffentlichten Text nur Werte
 nach SAP 11, G-4):

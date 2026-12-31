@@ -188,3 +188,78 @@ Keine Auflage verlangt eine neue Hauptrechnung oder eine Methodenänderung.
 - `Analysen/2026-12-jahr-2026-temperatur/output/*` (alle)
 - `Analysen/2026-12-jahr-2026-temperatur/rohdaten/*` (alle, SHA256 neu berechnet)
 - Git: b254bc2, 2656954, b6fba33, fa49547, fe305e3, fdac522
+
+---
+
+## Nachtrag 1 – Nachprüfung der Auflagen (31.12.2026)
+
+**Geprüfter Stand:** Commit 361a52a (2026-12-31T11:30:05Z). Gegenüber fdac522 geändert: Skript, `output/grafik1.png`, `output/run_log.txt`, `output/tabelle1_primaer.csv`, Analysebericht, Abweichungsprotokoll. Der SAP ist weiterhin unverändert gegenüber b254bc2.
+**Prüfer:** Claude (validator-Subagent).
+**Arbeitsweise:**
+- Diff fdac522 → 361a52a gelesen.
+- Skript in einer neuen Scratch-Kopie ausgeführt und mit dem Commit sowie mit meinem Lauf auf Stand fdac522 verglichen.
+- `grafik1.png` angesehen.
+- Volltextsuche nach Resten der Spanne „4–6“.
+- Die Entscheidungen Daniel Saures zu P9, P10 und P12 hat laut Koordinator die Top-Level-Session gegen seine Chat-Nachrichten verifiziert. Ich übernehme das als deren Angabe, ich habe es nicht selbst gesehen.
+- Im Analyseordner habe ich nur diesen Nachtrag geschrieben. Kein Commit.
+
+### N.1 Kernzahlen unverändert – bestätigt
+
+- Der Neulauf von 361a52a ist reproduzierbar: Alle 4 CSV und 3 PNG sind bitidentisch mit dem Commit. Das run_log unterscheidet sich nur im Zeitstempel.
+- Gegenüber meinem Lauf auf Stand fdac522 sind `tabelle2_sensitivitaet.csv`, `referenzwerte.csv` und `diagnostik_E3.csv` bitidentisch.
+- Das run_log ist identisch bis auf die neuen Zeilen „P10/V-1“ und „P12“.
+- In `tabelle1_primaer.csv` hat sich nur die Textspalte geändert (Hinweis an E1, Zusatz an E3). Alle Zahlenspalten sind unverändert.
+- Die Codeänderungen betreffen nur Log, Tabellentext und Grafik. Fenster, Modelle und Schwellen sind unverändert.
+- Die neue Spannenrechnung im Skript (Z. 395–404: Vergleichsjahre ungerundet, T an den Grenzen 10,35 bzw. 10,45 − 10⁻⁶) liefert 5 bis 6. Das deckt sich mit meiner eigenen Rechnung aus Abschnitt 5.
+
+### N.2 Auflagen
+
+| Auflage | Ergebnis | Beleg |
+|---|---|---|
+| **V-1** Rangspanne „5 oder 6“ | **erfüllt** | Abweichungsprotokoll P10 mit Begründung, warum Rang 4 ausgeschlossen ist; Analysebericht Tabelle 1 (Fußnote ¹), §3 „Zum Rang“ und „Grenznähe“, §6, §8; run_log „P10/V-1“; CSV-Hinweis. Volltextsuche: keine Reste von „4–6“ oder „zwischen 4 und 6“. „Rang 4“ kommt nur noch als „ausgeschlossen“ bzw. als nachrichtliche Alternative des alten Codes vor. Die Korrektur der Erstentscheidung durch Daniel Saure ist im Protokoll vermerkt. |
+| **V-2** DWD nennt keinen Rang; Titelentscheidung | **erfüllt** | Analysebericht §2 (c), §6 „Pflichtangaben im Text“, §8. Die Titelentscheidung ist als P12 getroffen (siehe N.3). |
+| **V-3** S3 und Check (a) | **offen** (erwartbar) | Steht als offen im Analysebericht-Kopf und in §5. Die Korrekturzeilen-Regel steht im Bericht. |
+| **V-4 / G-1** Bericht und Protokoll aktualisiert | **erfüllt** | Kopf des Analyseberichts (Stand 31.12., Validierungsstatus, V-3 offen); Protokoll „Stand: 31.12.2026“. |
+| **V-4 / G-2** Grafik 1 | **erfüllt** | Umlaute und Halbgeviertstriche sind korrekt. Das Etikett „2026: 10,4 °C (vorläufig)“ hängt mit Verbindungslinie am Punkt. Quellenzeile und Höchstwert-Linie sind unverändert korrekt. Kosmetik (kein Befund): Die schließende Klammer des Etiketts berührt die Verbindungslinie. Etwas mehr Abstand wäre schöner. |
+| **V-4 / G-4** Rundung nach SAP 11 | **erfüllt** | Die SD steht jetzt auf 0,1 K (0,7 / 0,7 / 0,5). Ungerundete Werte sind ausdrücklich als „nur intern“ gekennzeichnet. |
+| **V-4 / G-5** „grobe Orientierung“ an E3 | **erfüllt** | Fußnote ² in Tabelle 1 und Zusatz in `tabelle1_primaer.csv` mit SW-p und Residuenrang 24/56. |
+| G-3 (im Text berücksichtigen) | **erfüllt** | Analysebericht §5: S4 „praktisch identisch mit dem linearen Trend“, kein unabhängiger Robustheitscheck; die auto.arima-Variante enthält ebenfalls 10,4. |
+
+### N.3 P12 (Titel) – sauber dokumentiert, mit E1 vereinbar
+
+- **Dokumentation:**
+  - P12 ist im Abweichungsprotokoll als „Post-hoc, nach Kenntnis T₂₀₂₆“ gekennzeichnet, mit Datum, Entscheider und Begründung.
+  - Die formale Regelausgabe nach SAP („2026: Rang 5 seit 1881 – im Rahmen des Messtrends“) bleibt im run_log unverändert erhalten.
+  - Die Abweichung steht im Skriptkopf, im run_log und im Analysebericht §6.
+  - Das ist transparent.
+- **Vereinbarkeit mit E1:**
+  - Mit der PM-Angabe sind Rang 5 oder 6 vereinbar. In beiden Fällen liegen höchstens fünf Jahre (2024, 2023, 2022, 2018, ggf. 2020) über 2026.
+  - „Unter den sechs wärmsten Jahren seit 1881“ ist damit für jeden mit 10,4 °C vereinbaren Wert wahr.
+  - Bei einer Revision des vorläufigen Werts nach unten (≤ 10,3 °C) könnte die Aussage kippen; ungerundet wäre dann Rang 6 bis 8 möglich. Diesen Fall deckt die bereits vorgesehene Korrekturzeile (V-3) ab.
+- **SAP-Konformität:** Die Überschriften-Regel sieht für (a) wörtlich den „Rang aus E1“ vor. Die Umformulierung ist deshalb eine echte Abweichung vom SAP.
+  - Sie geht in die **konservative** Richtung: weniger spezifisch, keine Aufwertung.
+  - Sie leitet sich deterministisch aus der Obergrenze der vereinbaren Spanne ab, nicht aus einer Auswahl unter Alternativen.
+  - Teil (b) und die Ausschlüsse („nicht in den Titel“) sind eingehalten.
+  - Bewertung: zulässige, offengelegte Post-hoc-Abweichung. Kein Befund über „gering“.
+
+### N.4 Neue bzw. verbleibende Befunde
+
+| Nr. | Schwere | Befund | Fundstelle | Vorschlag |
+|---|---|---|---|---|
+| N-1 | gering | V-1 wurde nur für E1 umgesetzt. Dieselbe Logik gilt für **E2 R2**: Tabelle 1 nennt „Rang 2/31“. Mit 10,35 ≤ T < 10,45 liegt 2018 (10,45) sicher darüber, 2020 (10,43) je nach Hundertsteln. Vereinbar ist also **Rang 2 oder 3**, und Rang 1 (alter Code) ist ausgeschlossen. Im Abweichungsprotokoll P10 steht die Rang-1-Alternative für E2 R2 noch ohne diesen Hinweis. E2 steht nicht im Titel, daher gering. | Analysebericht §3 Tabelle 1 (E2 R2); Abweichungsprotokoll P10 | Im Bericht und im späteren Text „Rang 2 oder 3 von 31“ angeben, oder Rang 2 mit gleicher Fußnote wie E1. In P10 ergänzen: „Rang 1 für E2 R2 ebenfalls ausgeschlossen“. Keine neue Rechnung nötig. |
+| N-2 | gering | Der Kopf des Analyseberichts sagt „Nachprüfung durch den validator steht aus“. Das ist mit diesem Nachtrag überholt. | Analysebericht Z. 9–10 | Bei der nächsten Bearbeitung auf „nachgeprüft (Nachtrag 1)“ setzen. |
+
+Aus der Erstprüfung bleibt nur **V-3** offen: S3, Check (a) und der exakte Rangabgleich, sobald die CDC-Datei 2026 enthält.
+
+### N.5 Aktualisiertes Gesamturteil und Freigabe-Empfehlung
+
+**Bestanden. Kein Befund „kritisch“, „hoch“ oder „mittel“ offen.** M-1 und M-2 sind durch V-1, V-2 und P12 erledigt. Offen sind nur die geringen Befunde N-1 und N-2 sowie die terminabhängige Auflage V-3.
+
+**Freigabe-Empfehlung:** Die Ergebnisse können in einen Report-Entwurf übernommen werden. Bedingungen für den Entwurf:
+1. Titel wie P12.
+2. Im Text: „Rang 5 oder 6, gleichauf mit 2020 bei Vergleich auf 0,1 K“, „der DWD nennt keinen exakten Rang“, „Wert vorläufig“.
+3. E2 R2 als „Rang 2 oder 3 von 31“ bzw. mit Fußnote (N-1).
+4. Formulierungen nach SAP 8.1–8.5.
+5. Nach Eingang des CDC-Werts 2026: V-3 als Nachtrag 2 zu dieser Datei, gegebenenfalls Korrekturzeile im Artikel.
+
+Die Veröffentlichung selbst bleibt Entscheidung von Daniel Saure.
