@@ -57,14 +57,23 @@
 #   P6 (Ablauf): Vorbereitungslauf erzeugt grafik1_vorbereitung.png ohne 2026.
 #   P7/P8 (nur Dokumentation): Shapiro-Wilk der Referenzjahre (E2) und
 #      Ljung-Box der ARIMA-Residuen (S4) zusaetzlich im run_log.
-#   P9 (Abweichung vom SAP - Rueckfrage an Mensch): Integritaets-Check (c)
-#      nicht exakt durchfuehrbar, PM nennt nur "zu den zehn waermsten Jahren";
+#   P9 (Abweichung vom SAP, nach Kenntnis T_2026; entschieden durch Daniel
+#      Saure 30./31.12.2026): Integritaets-Check (c) nicht exakt
+#      durchfuehrbar, PM nennt nur "zu den zehn waermsten Jahren";
 #      Teilpruefung Rang <= 10 mit Stopp-Regel.
-#   P10 (Abweichung vom SAP - Rueckfrage an Mensch, nach Kenntnis T_2026
-#      festgestellt): Rundungsregel fuer P1. Code-Stand bis 29.12. rundete per
+#   P10 (Abweichung vom SAP, nach Kenntnis T_2026 festgestellt; entschieden
+#      durch Daniel Saure 30./31.12.2026, Rangangabe korrigiert 31.12.2026
+#      nach Validator V-1: "Rang 5 oder 6"): Rundungsregel fuer P1. Code-Stand bis 29.12. rundete per
 #      round(x/0.1)*0.1, was 10.45 (2018) gleitkommabedingt zu 10.4 machte.
 #      Korrigiert auf kaufmaennische Rundung (DIN 1333). Der Rang E1/E2 haengt
 #      davon ab; Alternativen nachrichtlich im run_log.
+#   P12 (Post-hoc nach Kenntnis T_2026, Titelentscheidung Daniel Saure
+#      31.12.2026): Titel ohne exakte Rangzahl - "unter den sechs waermsten
+#      Jahren seit 1881" + E3-Urteil. Die SAP-Regelausgabe wird unveraendert
+#      geloggt; die Entscheidung steht zusaetzlich im run_log.
+#   Validator-Auflagen 31.12.2026 (V-4: G-2, G-5) umgesetzt: Grafik-Umlaute
+#      und Etikett 2026; Hinweis "grobe Orientierung" an E3-Einstufung.
+#      Keine Aenderung an Zahlen.
 #   STAND 29.12.2026: auto.arima waehlt ARIMA(0,1,1) ohne Drift -> S4 nutzt
 #      ARIMA(0,1,1) mit Drift (P4, entschieden).
 ###############################################################################
@@ -383,6 +392,16 @@ if (!is.na(T2026)) {
          rang_desc(c(round(ref / 0.1) * 0.1, T2026), 31), "; ungerundet = ",
          rang_desc(c(ref, T2026), 31))
   }
+  # V-1: Spanne der mit der PM-Angabe vereinbaren Raenge (wahrer Wert in
+  # [T2026 - prec/2; T2026 + prec/2), Vergleichsjahre ungerundet)
+  t_lo <- T2026 - PM$genauigkeit / 2; t_hi <- T2026 + PM$genauigkeit / 2 - 1e-6
+  r_lo <- rang_desc(c(hist_dat$T, t_hi), nrow(hist_dat) + 1)
+  r_hi <- rang_desc(c(hist_dat$T, t_lo), nrow(hist_dat) + 1)
+  logl("P10/V-1: Mit der PM-Angabe ", T2026, " (also ", t_lo, " <= T < ",
+       T2026 + PM$genauigkeit / 2, ") vereinbare Raenge (ungerundete Vergleichsjahre): ",
+       r_lo, " bis ", r_hi, ". Rang 4 ist ausgeschlossen (2018 = 10.45 liegt sicher darueber).")
+  logl("P10/V-1 Rangangabe (Entscheidung Daniel Saure 31.12.2026): Rang ", r_lo,
+       " oder ", r_hi, " (gleichauf mit 2020 bei kaufmaennischer Rundung)")
   nah <- hist_dat[abs(hist_dat$T - T2026) <= 0.1 + 1e-9, ]
   logl("P10 Vergleichsjahre innerhalb +-0,1 K von T2026: ",
        paste0(nah$Jahr, " (", nah$T, ")", collapse = ", "))
@@ -657,6 +676,10 @@ if (is.na(T2026)) {
   logl("Urteile E3/S1/S1/S4: ", paste(names(urteile), urteile, sep = ": ", collapse = "; "))
   logl("Trend-Urteil robust ueber S1 und S4: ", ifelse(robust, "ja", "NEIN -> nur (a) im Titel, Text nennt Modellabhaengigkeit"))
   logl("Titel nach Regel: ", TITEL)
+  logl("P12 Titelentscheidung (Post-hoc, Daniel Saure 31.12.2026, nach Kenntnis ",
+       "T2026): keine exakte Rangzahl im Titel; Titel: '2026: unter den sechs ",
+       "waermsten Jahren seit 1881 - im Rahmen des Messtrends'. Grund: Rang 5 ",
+       "oder 6 nicht aufloesbar, bis der CDC-Wert vorliegt (V-2).")
 }
 
 ###############################################################################
@@ -677,9 +700,14 @@ tab1 <- data.frame(
   Einstufung_oder_Urteil = c(E1$begriff, einstufung_z(E2[[1]]$z),
                              einstufung_z(E2[[2]]$z),
                              paste0(E3$urteil, " | im PI: ", jn(E3$im_pi),
-                                    " | z: ", einstufung_z(E3$z))),
-  Hinweis = c(paste0("bisheriger Hoechstwert ", MAX_JAHR), "", "",
-              "Prognose vor Kenntnis von T2026 berechnet"),
+                                    " | z: ", einstufung_z(E3$z),
+                                    if (NICHTNORMAL) paste0(" (z nur grobe Orientierung, SAP 5.3:",
+                                      " Shapiro-Wilk p < 0,05; empirischer Residuenrang ",
+                                      rang_resid, "/56)") else "")),
+  Hinweis = c(paste0("bisheriger Hoechstwert ", MAX_JAHR,
+                     if (!is.na(T2026)) paste0("; Rang ", r_lo, " oder ", r_hi, " (gleichauf mit 2020 bei ",
+                       "kaufmaennischer Rundung; P10/V-1); DWD nennt keinen exakten Rang") else ""),
+              "", "", "Prognose vor Kenntnis von T2026 berechnet"),
   stringsAsFactors = FALSE)
 write.csv(tab1, "output/tabelle1_primaer.csv", row.names = FALSE, na = "")
 
@@ -728,7 +756,7 @@ if (!is.na(T2026)) plot_dat <- rbind(plot_dat, data.frame(Jahr = 2026, T = T2026
                                                           typ = "2026 (vorlaeufig)"))
 untertitel <- if (is.na(T2026)) {
   "VORBEREITUNG: Wert 2026 noch nicht veroeffentlicht - Trend 1971-2025 mit 95%-Prognoseband"
-} else "OLS-Trend 1971-2025 mit 95%-Prognoseband; 2026 vorlaeufig"
+} else "OLS-Trend 1971\u20132025 mit 95-%-Prognoseband; 2026 vorl\u00e4ufig"
 g <- ggplot() +
   geom_ribbon(data = band, aes(x = Jahr, ymin = lwr, ymax = upr),
               fill = "grey70", alpha = 0.5) +
@@ -736,19 +764,24 @@ g <- ggplot() +
   geom_hline(yintercept = MAX_T, linewidth = 0.3, colour = "firebrick") +
   annotate("text", x = 1885, y = MAX_T + 0.12, hjust = 0, size = 3,
            colour = "firebrick",
-           label = paste0("bisheriger Hoechstwert ", MAX_JAHR, ": ",
+           label = paste0("bisheriger H\u00f6chstwert ", MAX_JAHR, ": ",
                           fmt(MAX_T, 1), " \u00b0C")) +
   geom_line(data = hist_dat, aes(x = Jahr, y = T), colour = "steelblue", linewidth = 0.3) +
   geom_point(data = plot_dat[plot_dat$typ == "1881-2025", ], aes(x = Jahr, y = T),
              colour = "steelblue", size = 1) +
   labs(x = NULL, y = "Jahresmitteltemperatur Deutschland (\u00b0C)",
-       title = "Jahresmittel der Lufttemperatur in Deutschland 1881-2026",
+       title = "Jahresmittel der Lufttemperatur in Deutschland 1881\u20132026",
        subtitle = untertitel,
-       caption = if (is.na(T2026)) "Quelle: Deutscher Wetterdienst (CDC, Gebietsmittel); 2026 vorlaeufig" else "Quelle: Deutscher Wetterdienst (CDC-Gebietsmittel 1881-2025; 2026 vorlaeufig, DWD-Pressemitteilung 30.12.2026)") +
+       caption = if (is.na(T2026)) "Quelle: Deutscher Wetterdienst (CDC, Gebietsmittel); 2026 vorlaeufig" else "Quelle: Deutscher Wetterdienst (CDC-Gebietsmittel 1881\u20132025; 2026 vorl\u00e4ufig, DWD-Pressemitteilung 30.12.2026)") +
   theme_minimal(base_size = 11)
 if (!is.na(T2026)) g <- g + geom_point(data = plot_dat[plot_dat$typ != "1881-2025", ],
                                        aes(x = Jahr, y = T), colour = "darkorange",
-                                       size = 3)
+                                       size = 3) +
+  annotate("segment", x = 2026, xend = 2026, y = MAX_T + 0.38, yend = T2026 + 0.08,
+           colour = "darkorange3", linewidth = 0.3) +
+  annotate("text", x = 2026, y = MAX_T + 0.45, hjust = 1, size = 3.2,
+           colour = "darkorange3",
+           label = paste0("2026: ", fmt(T2026, 1), " \u00b0C (vorl\u00e4ufig)"))
 ggsave(if (is.na(T2026)) "output/grafik1_vorbereitung.png" else "output/grafik1.png",
        g, width = 9, height = 5, dpi = 150)
 

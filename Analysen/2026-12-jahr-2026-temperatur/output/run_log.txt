@@ -1,4 +1,4 @@
-=== jahr-2026-temperatur.R  Lauf: 2026-12-30T11:03:16Z ===
+=== jahr-2026-temperatur.R  Lauf: 2026-12-31T11:28:52Z ===
 R-Version: R version 4.3.3 (2024-02-29)
 Pakete: lmtest 0.9.40, sandwich 3.1.0, forecast 8.21.1, ggplot2 3.4.4
 SAP: SAP_jahr-2026-temperatur.md v1.0 final, Einfrier-Commit b254bc2, Commit-Zeit 2026-12-29T06:45:01Z
@@ -46,6 +46,8 @@ E1 Delta = T2026 - max(1881-2025): -0,50 K; Begriff: Rang 5
 P10 nachrichtlich: Rang E1 bei kaufmaennischer Rundung (primaer) = 5; bei round(x/0.1)*0.1 (Code-Stand vor 30.12.) = 4; ohne Rundung der Vergleichsjahre = 6
 P10 nachrichtlich: Rang E2 R1 unter 31: kaufmaennisch = 1; round(x/0.1)*0.1 = 1; ungerundet = 1
 P10 nachrichtlich: Rang E2 R2 unter 31: kaufmaennisch = 2; round(x/0.1)*0.1 = 1; ungerundet = 3
+P10/V-1: Mit der PM-Angabe 10.4 (also 10.35 <= T < 10.45) vereinbare Raenge (ungerundete Vergleichsjahre): 5 bis 6. Rang 4 ist ausgeschlossen (2018 = 10.45 liegt sicher darueber).
+P10/V-1 Rangangabe (Entscheidung Daniel Saure 31.12.2026): Rang 5 oder 6 (gleichauf mit 2020 bei kaufmaennischer Rundung)
 P10 Vergleichsjahre innerhalb +-0,1 K von T2026: 2014 (10.33), 2018 (10.45), 2020 (10.43)
 
 --- SAP 2 E2: R1 1961-1990, R2 1991-2020 ---
@@ -91,6 +93,7 @@ S4 Ljung-Box Residuen (lag 10): p = 0.32
 Urteile E3/S1/S1/S4: E3: im Rahmen des Messtrends; S1_1881: im Rahmen des Messtrends; S1_1991: im Rahmen des Messtrends; S4: im Rahmen des Messtrends
 Trend-Urteil robust ueber S1 und S4: ja
 Titel nach Regel: 2026: Rang 5 seit 1881 - im Rahmen des Messtrends
+P12 Titelentscheidung (Post-hoc, Daniel Saure 31.12.2026, nach Kenntnis T2026): keine exakte Rangzahl im Titel; Titel: '2026: unter den sechs waermsten Jahren seit 1881 - im Rahmen des Messtrends'. Grund: Rang 5 oder 6 nicht aufloesbar, bis der CDC-Wert vorliegt (V-2).
 
 Modus: VOLLSTAENDIG
 Ausgaben: output/referenzwerte.csv, output/tabelle1_primaer.csv, output/tabelle2_sensitivitaet.csv, output/diagnostik_E3.csv, output/diagnostik_E3.png, output/diagnostik_E2_qq_referenz.png, output/grafik1.png

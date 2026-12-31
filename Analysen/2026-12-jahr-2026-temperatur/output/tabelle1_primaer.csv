@@ -1,5 +1,5 @@
 "Estimand","T2026","Referenz_oder_yhat","PI_unten","PI_oben","Abweichung_K","z","Rang","Rang_von","Einstufung_oder_Urteil","Hinweis"
-"E1",10.4,10.9,,,-0.5,,5,146,"Rang 5","bisheriger Hoechstwert 2024"
+"E1",10.4,10.9,,,-0.5,,5,146,"Rang 5","bisheriger Hoechstwert 2024; Rang 5 oder 6 (gleichauf mit 2020 bei kaufmaennischer Rundung; P10/V-1); DWD nennt keinen exakten Rang"
 "E2 R1 1961-1990",10.4,8.2,,,2.2,3.2,1,31,"extrem aussergewoehnlich (warm)",""
 "E2 R2 1991-2020",10.4,9.3,,,1.1,1.5,2,31,"ungewoehnlich warm",""
-"E3 OLS 1971-2025",10.4,10.2,8.9,11.5,0.2,0.3,,,"im Rahmen des Messtrends | im PI: ja | z: im Normalbereich","Prognose vor Kenntnis von T2026 berechnet"
+"E3 OLS 1971-2025",10.4,10.2,8.9,11.5,0.2,0.3,,,"im Rahmen des Messtrends | im PI: ja | z: im Normalbereich (z nur grobe Orientierung, SAP 5.3: Shapiro-Wilk p < 0,05; empirischer Residuenrang 24/56)","Prognose vor Kenntnis von T2026 berechnet"

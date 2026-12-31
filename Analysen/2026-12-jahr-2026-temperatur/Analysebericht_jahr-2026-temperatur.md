@@ -2,10 +2,16 @@
 
 **SAP:** `SAP_jahr-2026-temperatur.md` v1.0 final (Commit b254bc2, eingefroren
 2026-12-29T06:45:01Z)
-**Skript:** `jahr-2026-temperatur.R` · **Lauf:** 2026-12-30T11:03:16Z, R 4.3.3, fehlerfrei
+**Skript:** `jahr-2026-temperatur.R` · **Lauf:** 2026-12-31T11:28:52Z, R 4.3.3, fehlerfrei
 (Modus VOLLSTÄNDIG)
-**Stand:** noch **nicht validiert**. Kernaussagen erst nach dem Validator-Review
-(SAP 11). Offene Rückfragen: P9 und P10 (Abweichungsprotokoll).
+**Stand:** 31.12.2026. Validiert: „bestanden mit Auflagen“
+(`Validierungsbericht_jahr-2026-temperatur.md`).
+- V-1, V-2 und V-4 (G-1, G-2, G-4, G-5) sind umgesetzt. Die Nachprüfung durch
+  den validator steht aus (Nachtrag zum Validierungsbericht).
+- **V-3 ist offen:** S3 und Integritäts-Check (a) folgen als Nachtrag, sobald
+  die CDC-Datei 2026 enthält.
+- P9, P10 und P12 hat Daniel Saure entschieden (Abweichungsprotokoll).
+- Seit dem Volllauf vom 30.12. haben sich keine Zahlen geändert.
 
 ## 1. Status der Präregistrierung (SAP 0)
 
@@ -26,8 +32,8 @@ Einschränkungen:
 - Die Monatswerte Januar bis November 2026 waren öffentlich. E1 und E2 waren
   daher für Kundige teilweise absehbar (SAP 0, 9). Sie wurden hier nicht
   aufsummiert.
-- P9, P10 und P11 sind nach Kenntnis des Werts 2026 entstanden. P10 betrifft den
-  Rang. Siehe Abschnitt 6.
+- P9 bis P12 sind nach Kenntnis des Werts 2026 entstanden. P10 betrifft den
+  Rang, P12 den Titel. Siehe Abschnitt 6.
 
 ## 2. Daten und Integrität (SAP 3, 4)
 
@@ -48,20 +54,35 @@ Einschränkungen:
 
   Beide Werte liegen innerhalb ±0,1 K. Auch die Referenzmittel 8,2 und 9,3 °C
   stimmen mit der PM überein.
-- **Integritäts-Check (c): nur als Teilprüfung möglich (P9).** Die PM nennt
-  keinen exakten Rang, nur „zu den zehn wärmsten Jahren seit 1881“. Der Rang
-  laut Datei ist 5 und damit ≤ 10, also OK. Ein exakter Abgleich ist offen.
+- **Integritäts-Check (c): nur als Teilprüfung möglich (P9).**
+  - **Der DWD nennt keinen exakten Rang für Deutschland**, nur „gehört zu den
+    zehn wärmsten Jahren seit 1881“.
+  - Der Rang laut Datei ist 5 bzw. 6 und damit ≤ 10, also OK.
+  - Ein exakter Abgleich ist offen (Teil von V-3).
+  - Schwaches Indiz laut Validator (M-2): Dieselbe PM schreibt bei einzelnen
+    Ländern „Top 5“ bzw. „zu den fünf wärmsten“, für Deutschland aber nur „zu
+    den zehn wärmsten“.
 
 ## 3. Tabelle 1 – Primäranalyse (SAP 11)
 
 | Estimand | Bezug | Ergebnis | Einstufung / Urteil |
 |---|---|---|---|
-| **E1** Rang 1881–2026 (n = 146) | bisheriger Höchstwert 10,9 °C (2024; 10,89) | **Rang 5** (gleichauf mit 2020); Δ = **−0,5 K** | kein Rekord |
-| **E2 R1** 1961–1990 | Mittel 8,2 °C, SD 0,67 K | Abweichung **+2,2 K**, z = **3,2**, Rang **1/31** | extrem außergewöhnlich (warm) |
-| **E2 R2** 1991–2020 | Mittel 9,3 °C, SD 0,73 K | Abweichung **+1,1 K**, z = **1,5**, Rang **2/31** | ungewöhnlich warm |
-| **E3** OLS-Trend 1971–2025 | ŷ₂₀₂₆ = **10,2 °C**, 95 %-PI **8,9 bis 11,5** | T − ŷ = **+0,2 K**, z = **0,3**, im PI: **ja** | **im Rahmen des Messtrends**; z im Normalbereich |
+| **E1** Rang 1881–2026 (n = 146) | bisheriger Höchstwert 10,9 °C (2024) | **Rang 5 oder 6** (gleichauf mit 2020 bei kaufmännischer Rundung)¹; Δ = **−0,5 K** | kein Rekord |
+| **E2 R1** 1961–1990 | Mittel 8,2 °C, SD 0,7 K | Abweichung **+2,2 K**, z = **3,2**, Rang **1/31** | extrem außergewöhnlich (warm) |
+| **E2 R2** 1991–2020 | Mittel 9,3 °C, SD 0,7 K | Abweichung **+1,1 K**, z = **1,5**, Rang **2/31** | ungewöhnlich warm |
+| **E3** OLS-Trend 1971–2025 | ŷ₂₀₂₆ = **10,2 °C**, 95 %-PI **8,9 bis 11,5** | T − ŷ = **+0,2 K**, z = **0,3**, im PI: **ja** | **im Rahmen des Messtrends**; z im Normalbereich² |
 
-Ungerundete Werte:
+¹ Primärrechnung nach SAP + P1 + P10 (Vergleichsjahre kaufmännisch auf 0,1 K):
+Rang 5, gleichauf mit 2020. Mit der PM-Angabe (10,35 ≤ T < 10,45) sind Rang 5
+(T ≥ 10,43) oder Rang 6 (T < 10,43) vereinbar; Rang 4 ist ausgeschlossen (P10).
+Der DWD nennt keinen exakten Rang. In `tabelle1_primaer.csv` steht in der
+Spalte „Rang“ der Primärwert 5, die Spanne steht im Hinweis.
+
+² z-Einstufung nur als grobe Orientierung (SAP 5.3): Shapiro-Wilk lehnt die
+Normalität der Residuen ab (p = 0,004). Empirischer Residuenrang 24 von 56.
+
+Ungerundete Werte (nur intern zur Prüfung; im veröffentlichten Text nur Werte
+nach SAP 11, G-4):
 - E2 R1: +2,160 K, z = 3,225
 - E2 R2: +1,097 K, z = 1,502
 - E3: T − ŷ = +0,219 K, z = 0,334
@@ -71,10 +92,11 @@ Zum E3-Modell:
 - Steigung 0,404 K/Dekade, p = 6·10⁻¹⁰.
 - Die Prognose für 2026 wurde am 29.12. berechnet, also vor Kenntnis des Werts.
 
-Zu Rang 5 in E1:
-- Er beruht auf Vergleichsjahren, die auf 0,1 K gerundet sind (P1).
+Zum Rang in E1:
+- Rang 5 beruht auf Vergleichsjahren, die auf 0,1 K gerundet sind (P1, P10).
 - Vor 2026 liegen 2024 (10,9), 2023 (10,6), 2022 (10,5) und 2018 (10,45 → 10,5).
 - 2020 (10,43 → 10,4) ist gleichauf.
+- Rang 6 ergibt sich, wenn der wahre Wert 2026 unter 10,43 °C liegt.
 
 **Grenznähe (SAP 8.4):**
 - |Δ| = 0,5 K liegt nicht innerhalb 0,1 K der Rekordgrenze.
@@ -83,8 +105,10 @@ Zu Rang 5 in E1:
   Abstand beträgt 0,38 K, und zwar zur Obergrenze in S1 1881–2025.
 - **Aber:** Drei Vergleichsjahre liegen innerhalb ±0,1 K von 10,4 °C: 2014
   (10,33), 2018 (10,45) und 2020 (10,43). Der Rang ist deshalb gegenüber der
-  Vorläufigkeit des Werts 2026 empfindlich. Schon wenige Hundertstel ändern ihn
-  zwischen 4 und 6 (siehe P10). Das muss im Text ausdrücklich genannt werden.
+  Vorläufigkeit des Werts 2026 empfindlich. Je nach den Hundertsteln des
+  endgültigen Werts ist es Rang 5 oder 6 (siehe P10). Das muss im Text
+  ausdrücklich genannt werden. Bei einer Revision um ±0,1 K (SAP 8.4) wäre
+  Rang 3 bis 8 möglich (Validator G-7).
 
 ## 4. Diagnostik (SAP 5.2, 5.3)
 
@@ -105,7 +129,7 @@ Grafiken: `output/diagnostik_E3.png` und `output/diagnostik_E2_qq_referenz.png`.
 |---|---|---|---|---|---|---|---|
 | S1 | OLS 1881–2025 (Robustheitsgrenze) | 9,4 | 8,0 bis 10,8 | +1,0 | 1,4 | – | im Rahmen des Messtrends |
 | S1 | OLS 1991–2025 | 10,3 | 9,0 bis 11,6 | +0,1 | 0,1 | – | im Rahmen des Messtrends |
-| S2 | Referenz R0 1881–1910 | 7,8 (SD 0,48) | – | +2,6 | 5,4 | 1/31 | extrem außergewöhnlich (warm) |
+| S2 | Referenz R0 1881–1910 | 7,8 (SD 0,5) | – | +2,6 | 5,4 | 1/31 | extrem außergewöhnlich (warm) |
 | S3 | 2026-Wert aus CDC-Datei (B) | – | – | – | – | – | **noch nicht verfügbar** (CDC-Datei ohne 2026) |
 | S4 | ARIMA(0,1,1) mit Drift, 1971–2025 (P4) | 10,2 | 8,9 bis 11,4 | +0,2 | 0,3 | – | im Rahmen des Messtrends |
 
@@ -113,29 +137,43 @@ Erläuterungen zu Tabelle 2:
 - **S1 1881–2025** ist laut SAP 6 eine Robustheitsgrenze, keine gleichwertige
   Trenderwartung.
 - **S4:** Die Koeffizienten sind ma1 = −1,00 (Invertierbarkeitsgrenze) und
-  Drift = 0,040 K/Jahr. Ljung-Box p = 0,32. Nachrichtlich die auto.arima-Wahl
-  ohne Drift: PI 8,9 bis 11,6.
-- **S3** wird nachgeholt, sobald die CDC-Datei 2026 enthält. Dann wird auch
-  Integritäts-Check (a) durchgeführt.
+  Drift = 0,040 K/Jahr. Ljung-Box p = 0,32.
+  - Das Modell ist damit **praktisch identisch mit dem linearen Trend** (Trend
+    plus weißes Rauschen). Es ist kein unabhängiger Robustheitscheck zu E3
+    (Validator G-3).
+  - Nachrichtlich die auto.arima-Wahl ohne Drift: PI 8,9 bis 11,6. Auch sie
+    enthält 10,4.
+- **S3 (V-3, offen):** wird als Nachtrag gerechnet, sobald die CDC-Datei 2026
+  enthält. Dann wird auch Integritäts-Check (a) durchgeführt. Weicht der Rang
+  laut CDC vom veröffentlichten ab, ist im Artikel eine Korrekturzeile
+  vorzusehen.
 
-## 6. Überschriften-Regel (SAP 2)
+## 6. Überschriften-Regel (SAP 2) und Titelentscheidung (P12)
 
-- **(a) Rang aus E1:** Rang 5. Kein Rekord, nicht gleichauf mit dem Rekord.
+**Regelanwendung nach SAP (unverändert, im run_log):**
+- **(a) Rang aus E1:** Rang 5 (Primärrechnung). Kein Rekord, nicht gleichauf
+  mit dem Rekord.
 - **(b) E3-Urteil:** im Rahmen des Messtrends. Es ist in E3, S1 1881–2025,
   S1 1991–2025 und S4 gleich und damit **robust**. (b) darf deshalb in den Titel.
-- **Titel nach Regel:** „2026: Rang 5 seit 1881 – im Rahmen des Messtrends“
+- **Formale Regelausgabe:** „2026: Rang 5 seit 1881 – im Rahmen des Messtrends“.
+
+**Titelentscheidung (P12, Post-hoc, Daniel Saure, 31.12.2026, nach Kenntnis
+des Werts):**
+
+> **„2026: unter den sechs wärmsten Jahren seit 1881 – im Rahmen des Messtrends“**
+
+Begründung:
+- E1 ergibt Rang 5 oder 6 (P10). Der DWD nennt keinen exakten Rang, nur „zu
+  den zehn wärmsten“ (P9).
+- Auflösbar ist das erst mit dem CDC-Wert (V-3).
+- Die Formulierung ist konservativer als die Regelausgabe und mit E1 vereinbar.
+- Teil (b) ist unverändert.
 - Nicht in den Titel: z-Werte, Abweichungen gegenüber R1/R2, Sensitivitäten.
 
-**Vorbehalt P10:**
-- Teil (b) des Titels ist von P10 nicht betroffen.
-- Teil (a) hängt an der Rundungsregel für die Vergleichsjahre. Mit
-  kaufmännischer Rundung (primär, umgesetzt) ergibt sich Rang 5. Mit dem Code
-  vom 29.12. bzw. bei Halbe-zur-geraden-Rundung ergibt sich Rang 4. Ohne Rundung
-  der Vergleichsjahre ergibt sich Rang 6.
-- Der Fehler im Code vom 29.12. wurde erst nach Kenntnis des Werts bemerkt. Die
-  Festlegung braucht deshalb eine Bestätigung durch den Menschen, bevor ein Titel
-  verwendet wird.
-- Der DWD selbst nennt nur „unter den zehn wärmsten“.
+**Pflichtangaben im Text:**
+- Rang 5 oder 6, gleichauf mit 2020 bei Vergleich auf 0,1 K.
+- Der DWD nennt keinen exakten Rang („zu den zehn wärmsten“).
+- Der Wert ist vorläufig.
 
 ## 7. Einordnungsrahmen (SAP 8, für den späteren Text)
 
@@ -155,6 +193,8 @@ Erläuterungen zu Tabelle 2:
 - Die Normalverteilungsannahme für PI und z ist für die E3-Residuen verletzt
   (Shapiro-Wilk).
 - Bei n = 30 ist die SD der Referenzperioden unsicher.
+- Der Rang ist nicht scharf (Rang 5 oder 6) und nicht gegen eine DWD-Rangangabe
+  abgesichert (P9, P10).
 - Die Homogenität der frühen Reihe betrifft E1, S1 1881–2025 und S2.
 - Der Wert 2026 ist teilweise aus öffentlichen Monatswerten vorhersehbar.
 - Das Deutschland-Mittel verdeckt regionale Rekorde (laut PM etwa
