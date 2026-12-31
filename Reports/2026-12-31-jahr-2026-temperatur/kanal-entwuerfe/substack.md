@@ -27,7 +27,7 @@ Gemessen am Trend 1971–2025 ist es in Deutschland im Mittel um etwa 0,4 Grad p
 
 Dasselbe Jahr wirkt je nach Vergleich sehr unterschiedlich. Gegenüber 1961–1990 ist es extrem außergewöhnlich, gegenüber dem Trend unauffällig. Das ist kein Widerspruch: Beide Vergleiche sind richtig, sie beantworten nur verschiedene Fragen. Der erste fragt, wie 2026 im Vergleich zum Klima der Jahre 1961 bis 1990 dasteht. Der zweite fragt, ob 2026 aus der bisherigen Entwicklung herausfällt.
 
-Das Ergebnis hält auch in unseren Gegenproben: mit einem Trend nur über 1991–2025, mit einem Zeitreihenmodell und als äußerste Grenzprobe mit einem Trend über alle Jahre seit 1881. 2026 lag jeweils in der Erwartungsspanne. Statistische Tests zeigen allerdings, dass die Abweichungen vom Trend nicht ganz normalverteilt sind; die Spannen sind daher als Orientierung zu lesen. Eine weitere Gegenprobe mit dem endgültigen DWD-Wert folgt, sobald er vorliegt.
+Das Ergebnis hält auch in den Gegenproben mit einem Trend nur über 1991–2025 und, als äußerste Grenzprobe, über alle Jahre seit 1881. Ein Test zeigt allerdings, dass die Abweichungen vom Trend nicht ganz normalverteilt sind; die Spannen sind daher als Orientierung zu lesen.
 
 ## Warum nur „Rang 5 oder 6“?
 
@@ -40,7 +40,8 @@ In eigener Sache: In unserem Code steckte ein Rundungsfehler, der 2018 auf 10,4 
 - **Nichts über Ursachen.** Wir messen, wie ungewöhnlich 2026 war, nicht warum.
 - **Keine Klimaprognose.** Die Trendlinie ist eine statistische Fortschreibung, keine physikalische Vorhersage.
 - **Nur das Jahresmittel für Deutschland.** Hitzerekorde im Juni, Rekordwerte in einzelnen Bundesländern oder Sonnenstunden [1] haben wir nicht untersucht.
-- **Ein vorläufiger Wert.** Der DWD nennt 10,4 °C ausdrücklich „voraussichtlich“; auch 2025 ist noch vorläufig. Die frühen Jahrzehnte der Messreihe beruhen auf weniger Stationen. Sobald der DWD den endgültigen Wert mit zwei Nachkommastellen veröffentlicht, prüfen wir den Rang nach und melden eine Änderung hier.
+- **Ein vorläufiger Wert.** Der DWD nennt 10,4 °C ausdrücklich „voraussichtlich“; auch 2025 ist noch vorläufig. Sobald der DWD den endgültigen Wert mit zwei Nachkommastellen veröffentlicht, prüfen wir den Rang nach und melden eine Änderung hier.
+- **Weniger Stationen früher.** Die frühen Jahrzehnte beruhen auf weniger Messstationen, das betrifft vor allem den Rangvergleich seit 1881.
 - **Nicht ganz blind.** Die Monatswerte bis November waren schon öffentlich. Die Größenordnung war daher absehbar. Vorab festgelegt waren Methode und Erwartung, nicht unser Wissen über das Jahr.
 
 ## So haben wir gerechnet

@@ -173,3 +173,66 @@ Befundklassen: **kritisch** (Gate gesperrt) / **hoch** (vor Veröffentlichung zw
 4. V-3 bleibt offen: Nach Eingang des CDC-Werts 2026 Nachtrag 2 zum Validierungsbericht und gegebenenfalls eine Korrekturzeile im Artikel, wie in Z. 43 angekündigt.
 
 Eine erneute fokussierte Prüfung der geänderten Stellen empfehle ich als Nachtrag zu dieser Datei (CLAUDE.md, Dokumentationspflicht). Die Veröffentlichung bleibt Entscheidung von Daniel Saure.
+
+---
+
+## Nachtrag 1 – Fokussierte Nachprüfung Fassung v2 (31.12.2026)
+
+**Geprüfter Stand:** `kanal-entwuerfe/substack.md` in Commit 96d8096 (Fassung v2).
+**Arbeitsweise:**
+- `git diff 25f8c12 96d8096` des Entwurfs Zeile für Zeile gegen die Befunde H-1 bis G-8 geprüft.
+- Commit b6fba33 geprüft (Zeit und Inhalt des run_log).
+- Grafik-Hash erneut berechnet.
+- Lizenzseite des DWD abgerufen: www.dwd.de, „Rechtliche Hinweise“.
+- Wörter erneut gezählt.
+- Den Artikel habe ich nicht geändert. Außer diesem Nachtrag habe ich nichts geändert. Kein Commit.
+
+Die Grafik ist weiterhin bitidentisch mit `output/grafik1.png` (SHA256 `f7c30018…3c1ded46`). Titel und Kernzahlen sind unverändert.
+
+### N1.1 Umsetzung der Befunde
+
+| Befund | Ergebnis | Beleg / Anmerkung |
+|---|---|---|
+| **H-1** Zeitabstand | **erfüllt** | „am Vortag eingefroren, am 29. Dezember und damit mindestens rund 16 Stunden vor Erscheinen der Bilanz“. Das entspricht genau der Beleglage („frühestens“). |
+| **H-2** Text | **erfüllt** | „um 08:06 Uhr MEZ im Repository festgehalten“: Commit b6fba33 hat den Zeitstempel 2026-12-29T07:06:13Z, das ist 08:06 MEZ. Das run_log in b6fba33 enthält bereits ŷ = 10,181 und PI [8,869; 11,493], also genau die Erwartung im Artikel (10,2; 8,9 bis 11,5). Die Gegenprobe „Zeitreihenmodell“ (S4 mit Drift) stammt aus fa49547 (07:09:50Z = 08:09 MEZ). Auch das war vor der PM. Die Aussage ist korrekt. Einschränkung: Belegt ist das nur durch die Commit-Zeit, die lokal gesetzt wird. Einen serverseitigen Beleg wie beim SAP-Merge (06:56Z) gibt es nicht. Der Text behauptet aber auch nicht mehr, deshalb kein Befund. |
+| **H-2** Link | **offen (Restbedingung)** | `main` enthält öffentlich weiterhin nur den SAP. Der Merge ist laut Koordinator geplant und wird Daniel vorgelegt. Bis dahin ist der Satz „Plan, Code, Zeitstempel und Abweichungsprotokoll: <Link>“ für Leser falsch. |
+| **M-1** gleichauf mit 2020 | **erfüllt** | „Vergleicht man alle Jahre auf eine Nachkommastelle, liegt 2026 gleichauf mit 2020 auf Rang 5.“ |
+| **M-2** „Genau im Trend“ | **erfüllt** | „Im Rahmen des Messtrends“, „innerhalb dieser Spanne“, „unauffällig“. Die Hinweise zur Nicht-Normalität sind ergänzt. |
+| **M-3** Vorläufigkeit | **erfüllt** | „Bleibt es bei diesem Wert, liegt 2018 davor.“ und „Ändert sich der vorläufige Wert noch um ein Zehntel, wären auch Rang 3 bis 8 möglich.“ Die Spanne habe ich nachgerechnet: Bei 10,5 ergibt sich Rang 3 (gleichauf mit 2022 und 2018, Regel „min“). Bei 10,25 bis < 10,35 ergibt sich ungerundet höchstens Rang 8 (vor 2026 dann auch 2014 mit 10,33 und 2019 mit 10,28). Das ist korrekt. |
+| **M-4** SAP 8.2 / Einstufung | **erfüllt** | „Gemessen am Trend 1971–2025 …“ und „Gemessen an diesem Trend fällt 2026 nicht aus der Reihe“. Gegenüber 1961–1990 steht jetzt einheitlich „extrem außergewöhnlich“, nach der SAP-Skala bei z = 3,2. |
+| G-1 Zeitzone | erfüllt | „07:45 Uhr MEZ“ |
+| G-2 Dezember-Prognose | erfüllt | Ersetzt durch „ausdrücklich ‚voraussichtlich‘“. Das ist wörtlich durch die PM gedeckt. |
+| G-3 „Klima unserer Eltern“ | erfüllt | – |
+| G-4 Gegenproben | erfüllt mit Hinweis (NG-1) | 1881–2025 ist als „äußerste Grenzprobe“ eingeordnet, S4 ist ergänzt, S3 angekündigt. |
+| G-5 Quellenzuordnung | erfüllt | 2018 und 2020 mit [2], 2026 mit [1] |
+| **G-6** CC BY 4.0 | **erledigt, Beibehaltung korrekt** | Die DWD-Seite „Rechtliche Hinweise“ (heute abgerufen) sagt wörtlich, alle frei zugänglichen Geodaten und Geodatendienste des DWD „dürfen unter den Bedingungen der Lizenz Creative Commons BY 4.0 (CC BY 4.0) unter Beigabe eines Quellenvermerks weiterverwendet werden“. Die Angabe im Artikel ist richtig. Die SAP-Formulierung „DWD Open Data“ steht dazu nicht im Widerspruch, sie ist nur weniger genau. Empfehlung für künftige SAPs/Skriptköpfe: „CC BY 4.0“ direkt nennen. |
+| G-7 Fehlersuche nach Kenntnis | erfüllt | „Aufgefallen ist der Fehler erst, nachdem der DWD-Wert bekannt war.“ |
+| G-8 Platzhalter | **offen (Restbedingung)** | Z. 1 (ENTWURF), Z. 3 („#?“), Z. 5 (Hinweisblock) und Z. 58 („[Link ergänzen]“) stehen noch drin. Für einen Entwurf ist das erwartbar, vor der Veröffentlichung aber zwingend zu bereinigen. Die frühe Stationsdichte ist ergänzt. |
+
+### N1.2 Neue Befunde aus v2
+
+| Nr. | Schwere | Befund | Fundstelle | Vorschlag |
+|---|---|---|---|---|
+| NG-1 | gering | „mit einem Zeitreihenmodell“ wirkt wie eine unabhängige Gegenprobe. Das S4-Modell ist laut Validierungsbericht (G-3) aber praktisch identisch mit dem linearen Trend (ma1 = −1). Außerdem gab es nur einen Normalitätstest (Shapiro-Wilk), nicht mehrere „statistische Tests“. | Abschnitt „146 Jahre im Bild“, 3. Absatz | „… mit einem Zeitreihenmodell (das hier dem Trend fast gleicht) …“; „Ein statistischer Test zeigt allerdings …“ |
+| NG-2 | gering | Der Satz zur geringeren Stationsdichte steht im Spiegelstrich „Ein vorläufiger Wert“, gehört aber thematisch nicht zur Vorläufigkeit. Außerdem fehlt die Konsequenz. | „Was diese Analyse nicht sagt“, 4. Punkt | Eigener Halbsatz oder eigener Punkt: „Die frühen Jahrzehnte beruhen auf weniger Stationen; das betrifft vor allem den Rangvergleich seit 1881.“ |
+| NG-3 | gering (Abweichung SAP 11) | Wortzahl: Fließtext bis vor „Quellen“ rund 750 Wörter (v1: 630). Mit Quellen, „Mehr erfahren“ und Kanalzeile rund 810 Wörter (v1: 700). Der SAP sagt nur „Substack ≤ 800 Wörter“ und legt nicht fest, wie gezählt wird. Zählt man den gesamten veröffentlichten Text, ist die Grenze knapp überschritten. | gesamter Entwurf | Entweder festhalten, dass Quellen und Fußzeile nicht mitzählen (Entscheidung Daniel). Oder rund 15 Wörter kürzen, z. B. in NG-1/NG-2 zusammenfassen oder den Satz „Der DWD meldet 2026 nur auf eine Nachkommastelle.“ streichen (Inhalt steckt im Folgesatz). |
+
+Neue Aussagen in v2 habe ich auf Attribution, Superlative und Neutralität geprüft. Es gibt keine Befunde. Die Einstufung „extrem außergewöhnlich“ ist durch die SAP-Skala gedeckt (z = 3,2) und kein ungedeckter Superlativ.
+
+### N1.3 Gesamturteil Nachtrag 1
+
+**Gate erfüllt: ja, unter Restbedingungen. Kein Befund „kritisch“, „hoch“ oder „mittel“ im Text offen.**
+
+- H-1, M-1 bis M-4 und G-1 bis G-7 sind umgesetzt bzw. erledigt (G-6: Beibehaltung korrekt).
+- Der Artikeltext ist inhaltlich korrekt und entspricht der validierten Analyse und dem SAP (8.1–8.6, Überschriften-Regel nach P12).
+
+**Restbedingungen vor der Veröffentlichung (zwingend):**
+1. **H-2 Link:** Die Analyse-Commits per PR nach `main` mergen. Danach den Link https://github.com/dsaure55/klima-evidenzcheck/tree/main/Analysen/2026-12-jahr-2026-temperatur selbst aufrufen und prüfen, dass SAP, Skript, `output/`, Abweichungsprotokoll und Validierungsbericht sichtbar sind. Ohne Merge ist der Schlusssatz falsch. Dann wäre das Gate **nicht** erfüllt.
+2. **G-8:** Entwurfszeile, Hinweisblock, „#?“ und „[Link ergänzen]“ bereinigen.
+3. **NG-3:** Zählweise für die 800-Wörter-Grenze festlegen oder rund 15 Wörter kürzen.
+
+**Empfohlen (nicht zwingend):** NG-1, NG-2.
+
+**Nach der Veröffentlichung:** V-3 (CDC-Wert 2026, S3, Check (a)) als Nachtrag 2 zum Validierungsbericht, gegebenenfalls Korrekturzeile im Artikel.
+
+Die Veröffentlichung bleibt Entscheidung von Daniel Saure.
