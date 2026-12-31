@@ -1,0 +1,26 @@
+HTTP/1.1 200 Connection Established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 11:01:03 GMT
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: POST, GET
+Last-Modified: Wed, 30 Dec 2026 11:01:03 GMT
+Cache-Control: no-cache
+Pragma: no-cache
+X-Frame-Options: SAMEORIGIN
+X-UA-Compatible: IE=edge
+Strict-Transport-Security: max-age=31536000
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'self' *.dwd.de *.readspeaker.com *.twitter.com vimeo.com *.vimeo.com *.youtube.com social.bund.de geoservices.julius-kuehn.de; script-src 'self' *.dwd.de *.readspeaker.com *.twitter.com *.twimg.com vimeo.com *.vimeo.com *.youtube.com cdn.bokeh.org *.bokeh.org *.jwpcdn.com *.ytimg.com 'unsafe-inline' 'unsafe-eval' data:; style-src 'self' *.dwd.de *.twitter.com *.twimg.com 'unsafe-inline' data:; img-src * data: blob:; font-src 'self' *.dwd.de data:; frame-src 'self' *.dwd.de twitter.com *.twitter.com vimeo.com *.vimeo.com *.youtube.com fisbo.bgr.de blob:; worker-src *.twitter.com; child-src 'self' *.dwd.de twitter.com *.twitter.com *.youtube.com;
+X-Permitted-Cross-Domain-Policies: master-only
+X-XSS-Protection: 1; mode=block
+Content-Language: de
+Vary: Accept-Encoding
+Set-Cookie: JSESSIONID=121195922BF6BDF3E11F0F4480079680.live31094; Path=/; HttpOnly;Secure;SameSite=Strict
+X-Content-Security-Policy: default-src 'self' *.dwd.de *.readspeaker.com *.twitter.com *.youtube.com; script-src 'self' *.dwd.de *.readspeaker.com *.twitter.com *.twimg.com vimeo.com *.vimeo.com *.youtube.com cdn.bokeh.org *.bokeh.org *.jwpcdn.com *.ytimg.com 'unsafe-inline' 'unsafe-eval' data:; style-src 'self' *.dwd.de *.twitter.com *.twimg.com 'unsafe-inline' data:; img-src * data: blob:; font-src 'self' *.dwd.de data:; frame-src 'self' *.dwd.de twitter.com *.twitter.com vimeo.com *.vimeo.com *.youtube.com; worker-src *.twitter.com blob:; child-src 'self' *.dwd.de twitter.com *.twitter.com *.youtube.com;
+Referrer-Policy: origin-when-cross-origin
+Transfer-Encoding: chunked
+Content-Type: text/html;charset=utf-8
+Set-Cookie: ADC_CONN_539B3595F4E=1F3EBF8B5C52DDB21B47117A6C5FACF906C2DA92A729F1BDECD73F482C2878F2BACBDE2FEA845692; expires=Wed, 30 Dec 2026 12:01:03 GMT; HttpOnly; Secure
+Set-Cookie: ADC_REQ_2E94AF76E7=3323AD02DF9F472D96A64410832198E008C41AAF9C6D74777CB6490DECA4906AF785DAD13B15C928; expires=Wed, 30 Dec 2026 12:01:03 GMT; Path=/; HttpOnly; Secure
+

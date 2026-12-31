@@ -1,0 +1,134 @@
+=== jahr-2026-temperatur.R  Lauf: 2026-12-31T11:28:52Z ===
+R-Version: R version 4.3.3 (2024-02-29)
+Pakete: lmtest 0.9.40, sandwich 3.1.0, forecast 8.21.1, ggplot2 3.4.4
+SAP: SAP_jahr-2026-temperatur.md v1.0 final, Einfrier-Commit b254bc2, Commit-Zeit 2026-12-29T06:45:01Z
+
+--- SAP 3: Datenquelle ---
+URL: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/annual/air_temperature_mean/regional_averages_tm_year.txt
+Abruf (UTC): 2026-12-29T07:00:17Z
+SHA256 (berechnet): 2a78539d5fa17a1e96e50521af2f4fdcab201c57250e5af76e946935b1bb9ace
+SHA256 (erwartet) : 2a78539d5fa17a1e96e50521af2f4fdcab201c57250e5af76e946935b1bb9ace
+Dateikopf: Zeitreihen fuer Gebietsmittel fuer Bundeslaender und Kombinationen von Bundeslaender, erstellt am: 20261202
+Jahre in Datei: 1881-2025 (n = 145)
+SAP 4 Vollstaendigkeit 1881-2025: OK (145 Jahre, keine Luecken, keine NA)
+CDC-Datei enthaelt 2026: NEIN
+
+--- SAP 0 / 3: Primaerwert 2026 (Pressemitteilung) ---
+PM-Suche (UTC 2026-12-29T07:01:19Z): https://www.dwd.de/DE/presse/pressemitteilungen/pressemitteilungen_node.html
+  gespeichert: rohdaten/dwd_presse_uebersicht_20261229.html
+  Befund: Keine Pressemitteilung 'Deutschlandwetter im Jahr 2026' gelistet; neueste Meldung 09.12.2026 (Sommerbulletin Alpenklima), davor 30.11.2026 (Herbst/November 2026).
+PM-Nachweis 30.12.2026: Uebersicht 2026-12-30T11:01:03Z (rohdaten/dwd_presse_uebersicht_20261230.html) listet '30.12.2026 - Deutschlandwetter im Jahr 2026'.
+CDC-Nachpruefung 2026-12-30T11:02:17Z: Datei unveraendert (SHA256 identisch, Last-Modified 03.12.2026), ohne 2026.
+Primaerwert T_2026 (PM): 10.4 degC, Genauigkeit 0.1 K
+  URL: https://www.dwd.de/DE/presse/pressemitteilungen/DE/2026/20261230_deutschlandwetter_jahr2026_news.html ; Rohdatei: rohdaten/dwd_pm_jahr2026_20261230.html
+  PM nennt nur Datum 30.12.2026 (keine Uhrzeit); eingetragen fruehestmoeglicher Zeitpunkt 30.12.2026 00:00 MEZ.
+  Veroeffentlicht (UTC, fruehestens): 2026-12-29T23:00:00Z ; Abruf (UTC): 2026-12-30T11:01:02Z
+Status Praeregistrierung: Praeregistriert (Methode): PM veroeffentlicht 2026-12-29T23:00:00Z, nach Einfrieren 2026-12-29T06:45:01Z.
+
+--- SAP 3: Integritaets-Checks ---
+(a) nicht anwendbar (CDC-Wert 2026 fehlt)
+(b) berechnet ggue. 1961-1990: 2.16 K (DWD: 2.2)
+(b) berechnet ggue. 1991-2020: 1.1 K (DWD: 1.1)
+(b) OK
+
+--- SAP 2 E2 / SAP 6 S2: Referenzperioden ---
+R1 1961-1990: n = 30, Mittel = 8.24 degC, SD = 0.67 K
+R2 1991-2020: n = 30, Mittel = 9.303 degC, SD = 0.731 K
+R0 (S2) 1881-1910: n = 30, Mittel = 7.796 degC, SD = 0.482 K
+
+--- SAP 2 E1: Rang und Rekordabstand ---
+Bisheriger Hoechstwert 1881-2025: 10.89 degC (2024)
+Top 5 1881-2025: 2024 (10.89), 2023 (10.63), 2022 (10.52), 2018 (10.45), 2020 (10.43)
+E1 Rang 2026 (1881-2026, n = 146): 5
+E1 Delta = T2026 - max(1881-2025): -0,50 K; Begriff: Rang 5
+(c) DWD nennt keinen exakten Rang, nur Obergrenze 10 -> Teilpruefung (P9): Rang Datei = 5
+(c) Teilpruefung OK; exakter Abgleich nicht moeglich (Rueckfrage P9)
+P10 nachrichtlich: Rang E1 bei kaufmaennischer Rundung (primaer) = 5; bei round(x/0.1)*0.1 (Code-Stand vor 30.12.) = 4; ohne Rundung der Vergleichsjahre = 6
+P10 nachrichtlich: Rang E2 R1 unter 31: kaufmaennisch = 1; round(x/0.1)*0.1 = 1; ungerundet = 1
+P10 nachrichtlich: Rang E2 R2 unter 31: kaufmaennisch = 2; round(x/0.1)*0.1 = 1; ungerundet = 3
+P10/V-1: Mit der PM-Angabe 10.4 (also 10.35 <= T < 10.45) vereinbare Raenge (ungerundete Vergleichsjahre): 5 bis 6. Rang 4 ist ausgeschlossen (2018 = 10.45 liegt sicher darueber).
+P10/V-1 Rangangabe (Entscheidung Daniel Saure 31.12.2026): Rang 5 oder 6 (gleichauf mit 2020 bei kaufmaennischer Rundung)
+P10 Vergleichsjahre innerhalb +-0,1 K von T2026: 2014 (10.33), 2018 (10.45), 2020 (10.43)
+
+--- SAP 2 E2: R1 1961-1990, R2 1991-2020 ---
+R1: Abweichung = 2,16 K, z = 3,22, Rang unter 31 = 1, Einstufung: extrem aussergewoehnlich (warm)
+R2: Abweichung = 1,10 K, z = 1,50, Rang unter 31 = 2, Einstufung: ungewoehnlich warm
+
+--- SAP 2 E3: OLS 1971-2025, 95%-Prognoseintervall 2026 ---
+n = 55, df = 53
+Steigung = 0.404 K/Dekade, p = 6.03e-10 (alpha = 0,05, zweiseitig)
+yhat_2026 = 10.181 degC; 95%-PI [8.869; 11.493]; h_2026 = 0.0747; Prognose-SD = 0.654 K
+E3: T2026 - yhat = 0,22 K, z = 0,33, im PI: ja, Urteil: im Rahmen des Messtrends, Einstufung z: im Normalbereich
+
+--- SAP 5.2: Diagnostik E3-Modell (OLS 1971-2025) ---
+Linearitaet: AIC linear = 109.38, AIC quadratisch = 108.96 (Differenz quad - lin = -0.42; nur berichtet, kein Modellwechsel)
+Durbin-Watson (zweiseitig): DW = 1.621, p = 0.117 -> nicht signifikant (alpha 0,05)
+ACF Residuen Lag 1-5: 0.184, -0.052, -0.159, -0.168, -0.002 (95%-Grenze +-0.264)
+PACF Residuen Lag 1-5: 0.184, -0.089, -0.138, -0.123, 0.035
+Shapiro-Wilk Residuen: W = 0.9328, p = 0.00426 -> Normalitaet abgelehnt (alpha 0,05)
+Cook's Distance: max = 0.108 (2010); Jahre mit D > 4/n = 0.073: 1996, 2010 (nur Kennzeichnung, kein Ausschluss)
+
+--- SAP 5.3: Korrekturen ---
+Autokorrelation nicht signifikant -> NW-SE nicht vorgeschrieben; zur Vollstaendigkeit dokumentiert:
+  Steigung 0.404 K/Dekade; OLS-SE 0.0536 K/Dekade; NW-SE 0.0645 K/Dekade; NW-p = 6.78e-08
+Nicht-Normalitaet: z-Einstufungen nur grobe Orientierung; empirischer Rang von 2026 unter den Residuen 1971-2025 wird ergaenzt.
+Empirischer Rang Residuum 2026 unter 56: 24
+E2 Referenz R1 Q-Q-Plot erstellt (ergaenzend Shapiro-Wilk W = 0.963, p = 0.363)
+E2 Referenz R2 Q-Q-Plot erstellt (ergaenzend Shapiro-Wilk W = 0.949, p = 0.161)
+
+--- SAP 6: Sensitivitaeten ---
+S1a OLS 1881-2025 (n = 145, df = 143): Steigung 0.132 K/Dekade; yhat_2026 = 9.4; 95%-PI [8.019; 10.781]
+S1b OLS 1991-2025 (n = 35, df = 33): Steigung 0.483 K/Dekade; yhat_2026 = 10.308; 95%-PI [8.966; 11.649]
+Hinweis SAP 6: Trend 1881-2025 ist Robustheitsgrenze, keine gleichwertige Trenderwartung (unabhaengig vom Ergebnis).
+S2 R0 1881-1910: Mittel 7.796, SD 0.482; Abweichung 2,60 K, z = 5,40, Rang unter 31 = 1
+S3 (CDC-Wert 2026): nicht verfuegbar - CDC-Datei endet mit 2025 (Dateistand 03.12.2026). Wird nachgeholt, sobald enthalten.
+S4 (nachrichtlich) auto.arima-Wahl 1971-2025: ARIMA(0,1,1); Drift: nein; Prognose 2026 = 10.269 degC; 95%-PI [8.915; 11.622] (nicht fuer S4-Bewertung verwendet, falls ohne Drift)
+S4 P4: Drift erzwungen -> Arima(order = c(0,1,1), include.drift = TRUE) auf 1971-2025
+S4 Modell: ARIMA(0,1,1) with drift; Drift im Modell: ja
+  Koeffizienten: ma1 = -1; drift = 0.0404
+S4 Prognose 2026 = 10.181 degC; 95%-PI [8.922; 11.441]
+S4 Ljung-Box Residuen (lag 10): p = 0.32
+
+--- SAP 2: Ueberschriften-Regel ---
+Urteile E3/S1/S1/S4: E3: im Rahmen des Messtrends; S1_1881: im Rahmen des Messtrends; S1_1991: im Rahmen des Messtrends; S4: im Rahmen des Messtrends
+Trend-Urteil robust ueber S1 und S4: ja
+Titel nach Regel: 2026: Rang 5 seit 1881 - im Rahmen des Messtrends
+P12 Titelentscheidung (Post-hoc, Daniel Saure 31.12.2026, nach Kenntnis T2026): keine exakte Rangzahl im Titel; Titel: '2026: unter den sechs waermsten Jahren seit 1881 - im Rahmen des Messtrends'. Grund: Rang 5 oder 6 nicht aufloesbar, bis der CDC-Wert vorliegt (V-2).
+
+Modus: VOLLSTAENDIG
+Ausgaben: output/referenzwerte.csv, output/tabelle1_primaer.csv, output/tabelle2_sensitivitaet.csv, output/diagnostik_E3.csv, output/diagnostik_E3.png, output/diagnostik_E2_qq_referenz.png, output/grafik1.png
+sessionInfo:
+  R version 4.3.3 (2024-02-29)
+  Platform: x86_64-pc-linux-gnu (64-bit)
+  Running under: Ubuntu 24.04.5 LTS
+  
+  Matrix products: default
+  BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+  LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+  
+  locale:
+  [1] C
+  
+  time zone: Etc/UTC
+  tzcode source: system (glibc)
+  
+  attached base packages:
+  [1] stats     graphics  grDevices utils     datasets  methods   base     
+  
+  other attached packages:
+  [1] ggplot2_3.4.4   forecast_8.21.1 sandwich_3.1-0  lmtest_0.9-40  
+  [5] zoo_1.8-12     
+  
+  loaded via a namespace (and not attached):
+   [1] gtable_0.3.4      dplyr_1.1.4       compiler_4.3.3    tidyselect_1.2.0 
+   [5] Rcpp_1.0.12       parallel_4.3.3    textshaping_0.3.7 systemfonts_1.0.5
+   [9] scales_1.3.0      lattice_0.22-5    R6_2.5.1          labeling_0.4.3   
+  [13] generics_0.1.3    curl_5.2.0        tibble_3.2.1      munsell_0.5.0    
+  [17] nnet_7.3-19       timeDate_4032.109 pillar_1.9.0      rlang_1.1.3      
+  [21] quantmod_0.4.26   utf8_1.2.4        urca_1.3-3        quadprog_1.5-8   
+  [25] cli_3.6.2         withr_2.5.0       magrittr_2.0.3    xts_0.13.2       
+  [29] grid_4.3.3        lifecycle_1.0.4   nlme_3.1-164      fracdiff_1.5-3   
+  [33] vctrs_0.6.5       glue_1.7.0        farver_2.1.1      ragg_1.2.7       
+  [37] tseries_0.10-55   fansi_1.0.5       colorspace_2.1-0  TTR_0.24.4       
+  [41] tools_4.3.3       pkgconfig_2.0.3  
+=== Lauf fehlerfrei beendet ===
